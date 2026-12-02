@@ -162,7 +162,7 @@ export default function HomeServiceGuide() {
                 <p>
                   大廈、商場及工廈的共用管段，需要負責人協調進場、開啟檢查口及通知受影響使用者。提供管線圖、曾經處理的位置或現場紀錄，有助了解檢查範圍。可按需要查詢
                   <Link href="/services/main-drain-manhole">
-                    主渠及沙井工程
+                    大廈主渠及沙井通渠
                   </Link>
                   ，並在動工前確認施工後測試哪些去水位及如何記錄結果。
                 </p>
