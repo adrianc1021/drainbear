@@ -53,14 +53,9 @@ describe("household search series", () => {
       expect(mapped.title).toBe(topic.title);
       expect(mapped.seo?.metaDescription).toBe(topic.description);
       expect(mapped.updatedAt).toBe(
-        [
-          "bathroom-hair-clog-prevention",
-          "toilet-clog-emergency-guide",
-        ].includes(topic.slug)
-          ? "2026-11-20"
-          : "2026-10-26"
+        householdTopicDate(topic.slug, "2026-08-01")
       );
-      expect(mapped.faqs).toHaveLength(4);
+      expect(mapped.faqs).toEqual(topic.faqs);
       expect(mapped.reviewerName).toBe("");
     }
   );
@@ -76,6 +71,7 @@ describe("household search series", () => {
     expect(
       post.sections?.filter(s => s.type === "image").length
     ).toBeGreaterThanOrEqual(2);
-    expect(post.faqs).toHaveLength(4);
+    expect(post.faqs).toHaveLength(5);
+    expect(post.faqs?.some(faq => faq.answer.includes("渠口高度"))).toBe(true);
   });
 });
