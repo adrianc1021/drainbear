@@ -1,6 +1,6 @@
 import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 
-export const QUOTATION_GUIDE_UPDATED = "2026-11-27";
+export const QUOTATION_GUIDE_UPDATED = "2026-12-05";
 export const QUOTATION_GUIDE_TITLE =
   "通渠收費及報價 HK$300 起｜工序、拆裝與費用確認｜通渠熊";
 export const QUOTATION_GUIDE_DESCRIPTION =
@@ -59,11 +59,11 @@ export const QUOTATION_SCOPES = [
     label: "按淤塞位置查看服務",
   },
   {
-    title: "主渠及高壓洗渠",
+    title: "主渠及高壓通渠報價",
     detail:
-      "確認工作管段、管道狀況、設備搬運、供水及排污條件。多戶或公共位置受影響時，先協調管理處與進場安排。",
-    href: "/services/high-pressure-jetting",
-    label: "了解高壓清洗適用情況",
+      "格價時，先請兩間公司按同一段渠列明起點、終點同清洗範圍，再問總額有冇包括設備搬運、供水、清走泥沙同完工試水。如果要用公用水源或經共用通道搬工具，先同管理處確認由邊個安排，並問清有冇額外費用。",
+    href: "/services/high-pressure-jetting#service-answer-4",
+    label: "查看高壓通渠收費及報價項目",
   },
   {
     title: "CCTV 照渠檢查",
