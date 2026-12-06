@@ -105,7 +105,7 @@ export default function DrainHomeFaq() {
                     className="home-faq-links"
                     aria-label="通渠公司推介比較資料"
                   >
-                    <Link href="/blog/choosing-professional-drain-company#blog-answer-6">
+                    <Link href="/blog/choosing-professional-drain-company#blog-answer-7">
                       經平台搵通渠公司：核對上門、收款同跟進
                     </Link>
                   </nav>
