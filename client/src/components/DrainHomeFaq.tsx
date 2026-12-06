@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   {
     question: "睇通渠公司推介時，應該比較甚麼？",
     answer:
-      "先用同一個堵塞位置比較報價，問清上門檢查、拆裝同完工試水有冇包。例如鋅盤去水慢，可以問報價只包清理隔氣，定連牆內支渠都包。再睇相似案例有冇交代處理位置同試水結果，並確認上門時間及日後跟進方式。",
+      "先用同一個堵塞位置比較報價，問清上門檢查、拆裝同完工試水有冇包。例如鋅盤去水慢，可以問報價只包清理隔氣，定連牆內支渠都包。睇相似案例時，留意有冇交代處理位置同試水結果。如果經平台或朋友介紹，預約前問清楚邊間公司實際上門、由邊個收款同開收據，以及完工後有問題要搵邊個。",
   },
   {
     question: "通渠後很快再塞，應該怎樣處理？",
@@ -105,8 +105,8 @@ export default function DrainHomeFaq() {
                     className="home-faq-links"
                     aria-label="通渠公司推介比較資料"
                   >
-                    <Link href="/blog/choosing-professional-drain-company">
-                      香港通渠公司推介與比較指南
+                    <Link href="/blog/choosing-professional-drain-company#blog-answer-7">
+                      經平台搵通渠公司：核對上門、收款同跟進
                     </Link>
                   </nav>
                 ) : null}
