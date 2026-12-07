@@ -61,8 +61,8 @@ describe("household search series", () => {
   );
   it("preserves newer revisions and unrelated dates", () => {
     expect(
-      householdTopicDate("slow-basin-drain-causes-solutions", "2026-10-27")
-    ).toBe("2026-10-27");
+      householdTopicDate("slow-basin-drain-causes-solutions", "2026-12-08")
+    ).toBe("2026-12-08");
     expect(householdTopicDate("other", "2026-08-01")).toBe("2026-08-01");
   });
   it("removes unsupported hair-clog claims while retaining heading-anchored illustrations", () => {

@@ -72,10 +72,11 @@ export const HOUSEHOLD_SEARCH_TOPICS = [
   },
   {
     slug: "slow-basin-drain-causes-solutions",
+    updatedAt: "2026-12-07",
     service: "bathroom-drain-unblocking",
     name: "洗手盆塞",
-    title: `洗手盆塞？通渠 ${STARTING_PRICE_LABEL}｜傳相查詢報價`,
-    description: `洗手盆塞、洗手盤去水慢？通渠熊 ${STARTING_PRICE_LABEL}，傳盆口及櫃底相片查詢報價與上門時間。檢查隔氣及支渠，確認收費後動工，完成後試水。`,
+    title: `洗手盆去水慢或塞？通渠 ${STARTING_PRICE_LABEL}｜查詢報價`,
+    description: `洗手盆去水慢、積水或櫃底滴水？先停用，記低漏水位置同時間，傳盆口及櫃底相片查詢。通渠 ${STARTING_PRICE_LABEL}，按現場檢查確認工序同總額。`,
     keywords: [
       "洗手盆塞",
       "洗手盤塞",
@@ -114,6 +115,11 @@ export const HOUSEHOLD_SEARCH_TOPICS = [
         question: "洗手盤塞，要自己拆隔氣先嗎？",
         answer:
           "不用。先停用並傳相，讓師傅了解入口。尤其已有漏水或用過通渠劑，避免自行拆喉、泵壓或混加清潔劑。",
+      },
+      {
+        question: "洗手盆去水慢兼櫃底滴水，要先通渠定查漏？",
+        answer:
+          "先停用洗手盆，安排檢查漏水同排水。只喺放水時滴，可以先檢查隔氣同去水接駁；完全冇用水一段時間仍然滴，就要一併檢查來水喉同接頭。單憑滴水時間未必能確定源頭。從安全位置影低水滴同櫃底接駁，毋須再放水測試或自行拆喉。",
       },
     ],
   },
