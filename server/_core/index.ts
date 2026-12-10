@@ -4,6 +4,7 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { ensureAnalyticsSchema } from "../analytics/schema";
 import { registerPageviewRoutes } from "./pageview";
 import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
@@ -65,6 +66,8 @@ async function startServer() {
   registerOAuthRoutes(app);
   // 自建流量統計：POST /api/track/view（永遠回應 204，出錯不影響網站）
   registerPageviewRoutes(app);
+  // 啟動時自動建立 pageViews 表（失敗只警告，網站照常）。
+  void ensureAnalyticsSchema();
   // tRPC API
   app.use(
     "/api/trpc",

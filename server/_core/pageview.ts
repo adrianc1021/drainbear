@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import type { Express, Request, Response } from "express";
 import { getDb } from "../db";
+import { ensureAnalyticsSchema } from "../analytics/schema";
 import { pageViews } from "../../drizzle/schema";
 import {
   detectDevice,
@@ -85,6 +86,7 @@ async function record(payload: {
   visitorHash: string;
 }): Promise<void> {
   try {
+    await ensureAnalyticsSchema();
     const db = await getDb();
     if (!db) return;
     await db.insert(pageViews).values({

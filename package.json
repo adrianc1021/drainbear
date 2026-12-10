@@ -21,7 +21,6 @@
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "verify:articles": "node scripts/verify-seo-articles.mjs",
-    "audit:admin": "node scripts/audit-admin-shots.mjs",
     "verify:answers": "tsx scripts/verify-answer-library.ts"
   },
   "dependencies": {

@@ -152,6 +152,15 @@ export default function TrafficPage() {
         </div>
       ) : null}
 
+      {builtin.data && !builtin.data.available ? (
+        <div style={{ marginBottom: 16 }}>
+          <ErrorNote>
+            網站而家連唔到資料庫，「網站自己記錄」同客戶查詢暫時用唔到。請檢查伺服器嘅
+            DATABASE_URL 設定。
+          </ErrorNote>
+        </div>
+      ) : null}
+
       {/* 今日記分板 */}
       <div className="adm-scoreboard" style={{ marginBottom: 16 }}>
         <div className="adm-score-item">

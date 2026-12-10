@@ -34,6 +34,35 @@ function getClient() {
   });
 }
 
+/** 將 Sanity SDK 錯誤轉成人話（同時保留原始訊息喺伺服器 log）。 */
+function rethrowSanityError(error: unknown): never {
+  const status =
+    (error as { statusCode?: number; status?: number })?.statusCode ??
+    (error as { status?: number })?.status;
+  console.warn(
+    "[Sanity] Admin operation failed:",
+    error instanceof Error ? error.message : "unknown error"
+  );
+  if (status === 401 || status === 403) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message:
+        "Sanity token 無效或者權限不足（需要 Editor 權限）。請更新伺服器環境變數 SANITY_WRITE_TOKEN。",
+    });
+  }
+  if (status === 404) {
+    throw new TRPCError({
+      code: "NOT_FOUND",
+      message: "搵唔到 Sanity 專案或者文件，請檢查 token 係咪屬於正確專案。",
+    });
+  }
+  throw new TRPCError({
+    code: "INTERNAL_SERVER_ERROR",
+    message:
+      "連接 Sanity 出錯，請稍後再試；如果持續出現請檢查 SANITY_WRITE_TOKEN。",
+  });
+}
+
 export const caseImageInput = z.object({
   assetId: z.string().trim().min(1).max(200),
   alt: z.string().trim().max(150).optional(),
@@ -247,7 +276,11 @@ function isDemoMode(): boolean {
 export async function listCases(): Promise<AdminCaseListItem[]> {
   if (isDemoMode()) return DEMO_CASES;
   const client = getClient();
-  return client.fetch<AdminCaseListItem[]>(listQuery);
+  try {
+    return await client.fetch<AdminCaseListItem[]>(listQuery);
+  } catch (error) {
+    rethrowSanityError(error);
+  }
 }
 
 const detailQuery = `*[_id == $id][0]{
@@ -351,7 +384,11 @@ export async function getCase(id: string): Promise<AdminCaseDetail | null> {
     };
   }
   const client = getClient();
-  return client.fetch<AdminCaseDetail | null>(detailQuery, { id });
+  try {
+    return await client.fetch<AdminCaseDetail | null>(detailQuery, { id });
+  } catch (error) {
+    rethrowSanityError(error);
+  }
 }
 
 function shortAlt(title: string, label: string): string {
@@ -446,7 +483,11 @@ export async function saveCase(input: CaseSaveInput): Promise<SaveCaseResult> {
     },
   };
 
-  await client.transaction().createOrReplace(document).commit();
+  try {
+    await client.transaction().createOrReplace(document).commit();
+  } catch (error) {
+    rethrowSanityError(error);
+  }
 
   return {
     id,
@@ -458,21 +499,26 @@ export async function saveCase(input: CaseSaveInput): Promise<SaveCaseResult> {
 
 export async function deleteCase(id: string): Promise<void> {
   const client = getClient();
-  const existing = await client.fetch<{ _id: string } | null>(
-    `*[_id == $id][0]{_id}`,
-    { id }
-  );
-  if (!existing) {
-    throw new TRPCError({
-      code: "NOT_FOUND",
-      message: "搵唔到呢個案例，可能已經刪除。",
-    });
-  }
-  await client.delete(id);
   try {
-    await client.delete(`drafts.${id}`);
-  } catch {
-    // 冇 draft 文件係正常情況。
+    const existing = await client.fetch<{ _id: string } | null>(
+      `*[_id == $id][0]{_id}`,
+      { id }
+    );
+    if (!existing) {
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: "搵唔到呢個案例，可能已經刪除。",
+      });
+    }
+    await client.delete(id);
+    try {
+      await client.delete(`drafts.${id}`);
+    } catch {
+      // 冇 draft 文件係正常情況。
+    }
+  } catch (error) {
+    if (error instanceof TRPCError) throw error;
+    rethrowSanityError(error);
   }
 }
 
@@ -515,11 +561,15 @@ export async function uploadImage(
 
   const client = getClient();
   const extension = ALLOWED_IMAGE_TYPES[contentType] ?? "jpg";
-  const asset = await client.assets.upload("image", Readable.from(buffer), {
-    filename:
-      filename?.replace(/[^\w.-]/g, "-").slice(0, 120) || `photo.${extension}`,
-    contentType,
-  });
-
-  return { assetId: asset._id, url: asset.url };
+  try {
+    const asset = await client.assets.upload("image", Readable.from(buffer), {
+      filename:
+        filename?.replace(/[^\w.-]/g, "-").slice(0, 120) ||
+        `photo.${extension}`,
+      contentType,
+    });
+    return { assetId: asset._id, url: asset.url };
+  } catch (error) {
+    rethrowSanityError(error);
+  }
 }
