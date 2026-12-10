@@ -1,10 +1,10 @@
 import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 
-export const QUOTATION_GUIDE_UPDATED = "2026-12-05";
+export const QUOTATION_GUIDE_UPDATED = "2026-12-10";
 export const QUOTATION_GUIDE_TITLE =
   "通渠收費及報價 HK$300 起｜工序、拆裝與費用確認｜通渠熊";
 export const QUOTATION_GUIDE_DESCRIPTION =
-  `通渠收費 ${STARTING_PRICE_LABEL}。預約前用清單核對上門檢查、疏通、拆裝及試水。多個去水位同時塞，先確認報價涵蓋哪幾個位置、有冇追加項目，再確認總額。`;
+  `通渠服務 ${STARTING_PRICE_LABEL}。預約前核對上門檢查費，問清檢查後唔做或未能疏通點計。動工前再確認總額包唔包拆裝同完工試水。`;
 
 /** Confirmed starting quote only; no unverified package inclusions or price ranges. */
 export const QUOTATION_ANSWERS = [
@@ -32,9 +32,9 @@ export const QUOTATION_ANSWERS = [
   },
   {
     id: "quote-inclusions",
-    question: "上門檢查、拆裝及未能疏通，會怎樣收費？",
+    question: "通渠費用點計？上門檢查後唔做，或者通唔到，會唔會收費？",
     answer:
-      "預約前先確認上門及檢查是否收費；動工前再問清疏通、拆裝、設備及試水包含哪些項目。亦要先確認若未能完成疏通，已做的檢查或獨立工序如何計費。不能只憑起步價推定全部免費或已包含。",
+      "視乎預約前確認嘅收費條款。先問清上門檢查有冇收費、檢查後唔接受報價要付幾多，以及同意動工後檢查費會唔會計入總額。如果已動工但未能疏通，再按事前確認嘅報價，核對已完成嘅檢查或獨立工序點計。可以請對方喺 WhatsApp 分開寫明兩種情況嘅收費，方便核對。",
   },
   {
     id: "quote-extra-work",
