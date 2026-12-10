@@ -106,7 +106,9 @@ export default function Guide() {
         <div className="container brand-narrow">
           <h2 id="quote-confirm-heading">確認報價前，逐項問清楚。</h2>
           <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-navy/75">
-            <li>預約上門：檢查是否收費、未能疏通時已做工序如何計費。</li>
+            <li>
+              預約上門：問清上門檢查費，分開確認檢查後唔動工同動工後未能疏通點計。
+            </li>
             <li>
               動工之前：處理位置、方法、拆裝、設備與試水是否包含在總額內。
             </li>
