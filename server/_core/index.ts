@@ -4,6 +4,7 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { registerPageviewRoutes } from "./pageview";
 import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
@@ -49,6 +50,11 @@ async function startServer() {
       res.set("X-Robots-Tag", "noindex, nofollow");
     }
 
+    // 後台頁面永遠不應被搜尋引擎收錄。
+    if (req.path === "/admin" || req.path.startsWith("/admin/")) {
+      res.set("X-Robots-Tag", "noindex, nofollow");
+    }
+
     return next();
   });
 
@@ -57,6 +63,8 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  // 自建流量統計：POST /api/track/view（永遠回應 204，出錯不影響網站）
+  registerPageviewRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",

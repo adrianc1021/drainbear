@@ -5,8 +5,9 @@ import {
   inquiries,
   InsertUser,
   users,
+  type Inquiry,
 } from "../drizzle/schema";
-import { ENV } from './_core/env';
+import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -61,8 +62,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       values.role = user.role;
       updateSet.role = user.role;
     } else if (user.openId === ENV.ownerOpenId) {
-      values.role = 'admin';
-      updateSet.role = 'admin';
+      values.role = "admin";
+      updateSet.role = "admin";
     }
 
     if (!values.lastSignedIn) {
@@ -89,7 +90,11 @@ export async function getUserByOpenId(openId: string) {
     return undefined;
   }
 
-  const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.openId, openId))
+    .limit(1);
 
   return result.length > 0 ? result[0] : undefined;
 }
@@ -104,8 +109,77 @@ export async function createInquiry(inquiry: InsertInquiry) {
   return { id: result[0].insertId };
 }
 
+/** 示範查詢（ADMIN_PREVIEW_DEMO=1，只用於預覽版面，全部虛構） */
+function demoInquiries(): Inquiry[] {
+  const minutesAgo = (minutes: number) =>
+    new Date(Date.now() - minutes * 60_000);
+  return [
+    {
+      id: 9001,
+      name: "陳太",
+      phone: "6123 4567",
+      serviceType: "residential",
+      district: "觀塘",
+      message: "廚房去水位塞咗兩日，倒灌出廳，想師傅今日下晝上嚟睇。",
+      landingPage: "/services",
+      gclid: null,
+      clickIdType: null,
+      sourceIp: null,
+      userAgent: null,
+      status: "new",
+      createdAt: minutesAgo(26),
+    },
+    {
+      id: 9002,
+      name: "黃先生",
+      phone: "9876 5432",
+      serviceType: "commercial",
+      district: "旺角",
+      message: "餐廳隔油池滿咗，想安排通宵清理，麻煩報價。",
+      landingPage: "/services/grease-trap",
+      gclid: null,
+      clickIdType: null,
+      sourceIp: null,
+      userAgent: null,
+      status: "new",
+      createdAt: minutesAgo(190),
+    },
+    {
+      id: 9003,
+      name: "李小姐",
+      phone: "5234 8890",
+      serviceType: "hydrojet",
+      district: "沙田",
+      message: "村屋沙井有倒灌，夜晚八點後先有人喺屋企。",
+      landingPage: "/areas/sha-tin",
+      gclid: null,
+      clickIdType: null,
+      sourceIp: null,
+      userAgent: null,
+      status: "contacted",
+      createdAt: minutesAgo(26 * 60),
+    },
+    {
+      id: 9004,
+      name: "王先生",
+      phone: "6789 1122",
+      serviceType: "cctv",
+      district: "鰂魚涌",
+      message: "想預約 CCTV 照喉，檢查大廈主渠。",
+      landingPage: "/services/cctv",
+      gclid: null,
+      clickIdType: null,
+      sourceIp: null,
+      userAgent: null,
+      status: "completed",
+      createdAt: minutesAgo(3 * 24 * 60),
+    },
+  ];
+}
+
 /** 列出所有客戶查詢（最新在前） */
 export async function listInquiries() {
+  if (process.env.ADMIN_PREVIEW_DEMO === "1") return demoInquiries();
   const db = await getDb();
   if (!db) {
     console.warn("[Database] Cannot list inquiries: database not available");
@@ -117,8 +191,12 @@ export async function listInquiries() {
 /** 更新查詢處理狀態 */
 export async function updateInquiryStatus(
   id: number,
-  status: "new" | "contacted" | "completed" | "cancelled",
+  status: "new" | "contacted" | "completed" | "cancelled"
 ) {
+  if (process.env.ADMIN_PREVIEW_DEMO === "1") {
+    // 預覽模式：示範查詢唔寫 DB，直接當成功。
+    return { success: true } as const;
+  }
   const db = await getDb();
   if (!db) {
     throw new Error("Database not available");

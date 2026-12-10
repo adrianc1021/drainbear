@@ -11,6 +11,7 @@ import { ContactHandoffProvider } from "./contexts/ContactHandoffContext";
 import { SiteSettingsProvider } from "./contexts/SiteSettingsContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { initAnalytics, trackPageView } from "./lib/analytics";
+import { recordSiteView } from "./lib/siteTraffic";
 import {
   loadAreas,
   loadAbout,
@@ -48,6 +49,7 @@ const Thanks = lazy(loadThanks);
 const NotFound = lazy(loadNotFound);
 const ConsumerAlerts = lazy(() => import("./pages/ConsumerAlerts"));
 const DrainAnswers = lazy(() => import("./pages/DrainAnswers"));
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 initAnalytics();
 
@@ -55,9 +57,15 @@ function PageViewTracker() {
   const [location] = useLocation();
 
   useEffect(() => {
+    // 後台唔計入公開網站流量（GA4 同自建記錄都跳過）。
+    if (location === "/admin" || location.startsWith("/admin/")) return;
+
     // 包括首次載入；gtag config 已設 send_page_view:false。
     // 稍候 SEO effect 寫入 title 後才送出。
-    const id = window.setTimeout(() => trackPageView(location), 150);
+    const id = window.setTimeout(() => {
+      trackPageView(location);
+      recordSiteView(location);
+    }, 150);
 
     return () => window.clearTimeout(id);
   }, [location]);
@@ -79,6 +87,17 @@ function RouteLoadingFallback() {
 }
 
 function Router() {
+  const [location] = useLocation();
+
+  // 後台有自己一套版面同設計語言，唔用公開網站嘅 Layout（導航、CTA 列等）。
+  if (location === "/admin" || location.startsWith("/admin/")) {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+
   return (
     <Layout>
       <Suspense fallback={<RouteLoadingFallback />}>

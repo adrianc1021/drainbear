@@ -249,6 +249,16 @@ export function serveStatic(app: Express) {
     const url = req.originalUrl;
     const pathname = normalizePath(url.split("?")[0] || "/");
 
+    // 後台 SPA（/admin、/admin/login、/admin/cases…）：一律交返 index.html，
+    // 由前端路由處理；唔會被當成 404，亦唔會預先渲染或收錄。
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+      res.set("X-Robots-Tag", "noindex, nofollow");
+      return res
+        .status(200)
+        .set("Cache-Control", "no-store")
+        .sendFile(path.resolve(distPath, "index.html"));
+    }
+
     const isKnownRoute =
       isStaticPublicRoute(pathname) || prerenderRoutes.has(pathname);
 

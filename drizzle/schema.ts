@@ -1,4 +1,12 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import {
+  index,
+  int,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -63,3 +71,33 @@ export const inquiries = mysqlTable("inquiries", {
 
 export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = typeof inquiries.$inferInsert;
+
+/**
+ * 網站瀏覽記錄（後台「自建流量」用）
+ * 每次頁面瀏覽一列；visitorHash 為每天輪換的匿名雜湊，不儲存 IP 原值。
+ */
+export const pageViews = mysqlTable(
+  "pageViews",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    /** 瀏覽路徑（不含 query string），最多 300 字元 */
+    path: varchar("path", { length: 300 }).notNull(),
+    /** 來源網站的 hostname（例如 google.com）；直接輸入則為 null */
+    referrerHost: varchar("referrerHost", { length: 200 }),
+    /** 裝置類別 */
+    device: mysqlEnum("device", ["mobile", "tablet", "desktop"])
+      .default("desktop")
+      .notNull(),
+    /** 匿名訪客雜湊（salt + IP + UA + 日期），用嚟數每日獨立訪客 */
+    visitorHash: varchar("visitorHash", { length: 64 }).notNull(),
+    /** 瀏覽時間 */
+    viewedAt: timestamp("viewedAt").defaultNow().notNull(),
+  },
+  table => [
+    index("pageViews_viewedAt_idx").on(table.viewedAt),
+    index("pageViews_path_idx").on(table.path),
+  ]
+);
+
+export type PageView = typeof pageViews.$inferSelect;
+export type InsertPageView = typeof pageViews.$inferInsert;

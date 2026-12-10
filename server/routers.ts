@@ -1,27 +1,39 @@
 import { COOKIE_NAME } from "@shared/const";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import {
+  clearAdminSessionCookie,
+  clearLoginFailures,
+  isAdminPasswordConfigured,
+  isAdminRequest,
+  isLoginRateLimited,
+  issueAdminSession,
+  recordLoginFailure,
+  setAdminSessionCookie,
+  verifyAdminPassword,
+} from "./_core/adminAuth";
 import { getSessionCookieOptions } from "./_core/cookies";
+import { requestIp, userAgentOf } from "./_core/requestMeta";
 import { systemRouter } from "./_core/systemRouter";
-import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { adminAccessProcedure, publicProcedure, router } from "./_core/trpc";
 import { createInquiry, listInquiries, updateInquiryStatus } from "./db";
 import { InquiryRateLimit } from "./inquiryRateLimit";
+import { getBuiltinTraffic } from "./analytics/builtin";
+import { getGa4Traffic, isGa4Configured } from "./analytics/ga4";
+import {
+  caseSaveInput,
+  deleteCase,
+  getCase,
+  imageUploadInput,
+  listCases,
+  saveCase,
+  uploadImage,
+} from "./sanityAdmin";
 
 const inquiryRateLimit = new InquiryRateLimit();
 
-function requestIp(req: { ip?: string; headers: Record<string, unknown> }) {
-  const cloudflare = req.headers?.["cf-connecting-ip"];
-  if (typeof cloudflare === "string" && cloudflare.trim())
-    return cloudflare.trim().slice(0, 45);
-  const forwarded = req.headers?.["x-forwarded-for"];
-  const value =
-    typeof forwarded === "string" ? forwarded.split(",")[0]?.trim() : undefined;
-  return (value || req.ip || "unknown").slice(0, 45);
-}
-
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
-  return next({ ctx });
+const trafficDaysInput = z.object({
+  days: z.number().int().min(1).max(90).default(7),
 });
 
 export const appRouter = router({
@@ -144,11 +156,11 @@ export const appRouter = router({
         }
       }),
 
-    /** 管理員：查看所有查詢紀錄 */
-    list: adminProcedure.query(() => listInquiries()),
+    /** 後台：查看所有查詢紀錄 */
+    list: adminAccessProcedure.query(() => listInquiries()),
 
-    /** 管理員：更新處理狀態 */
-    updateStatus: adminProcedure
+    /** 後台：更新處理狀態 */
+    updateStatus: adminAccessProcedure
       .input(
         z.object({
           id: z.number().int().positive(),
@@ -156,6 +168,95 @@ export const appRouter = router({
         })
       )
       .mutation(({ input }) => updateInquiryStatus(input.id, input.status)),
+  }),
+
+  /**
+   * 後台（老闆用）：密碼登入、流量總覽、工程案例管理。
+   * 全部經 adminAccessProcedure 保護；登入頁只用到 auth.status / auth.login。
+   */
+  admin: router({
+    auth: router({
+      status: publicProcedure.query(async ({ ctx }) => ({
+        passwordConfigured: isAdminPasswordConfigured(),
+        authenticated: await isAdminRequest(ctx.req),
+      })),
+      login: publicProcedure
+        .input(z.object({ password: z.string().min(1).max(200) }))
+        .mutation(async ({ input, ctx }) => {
+          if (!isAdminPasswordConfigured()) {
+            throw new TRPCError({
+              code: "PRECONDITION_FAILED",
+              message:
+                "後台未設定登入密碼。請在伺服器環境變數加入 ADMIN_PASSWORD。",
+            });
+          }
+          const ip = requestIp(ctx.req);
+          if (isLoginRateLimited(ip)) {
+            throw new TRPCError({
+              code: "TOO_MANY_REQUESTS",
+              message: "嘗試次數太多，請等 15 分鐘後再試。",
+            });
+          }
+          if (!verifyAdminPassword(input.password)) {
+            recordLoginFailure(ip);
+            throw new TRPCError({
+              code: "UNAUTHORIZED",
+              message: "密碼唔正確，請再試一次。",
+            });
+          }
+          clearLoginFailures(ip);
+          const token = await issueAdminSession();
+          setAdminSessionCookie(ctx.req, ctx.res, token);
+          console.info("[Admin] Login success", {
+            ip,
+            userAgent: userAgentOf(ctx.req).slice(0, 120),
+          });
+          return { ok: true } as const;
+        }),
+      logout: publicProcedure.mutation(({ ctx }) => {
+        clearAdminSessionCookie(ctx.req, ctx.res);
+        return { ok: true } as const;
+      }),
+      me: adminAccessProcedure.query(({ ctx }) => ({
+        authenticated: true as const,
+        method:
+          ctx.user?.role === "admin"
+            ? ("manus" as const)
+            : ("password" as const),
+      })),
+    }),
+
+    traffic: router({
+      builtin: adminAccessProcedure
+        .input(trafficDaysInput)
+        .query(({ input }) => getBuiltinTraffic(input.days)),
+      ga4: adminAccessProcedure
+        .input(trafficDaysInput)
+        .query(({ input }) => getGa4Traffic(input.days)),
+      config: adminAccessProcedure.query(() => ({
+        ga4Configured: isGa4Configured(),
+        demoMode: process.env.ADMIN_PREVIEW_DEMO === "1",
+      })),
+    }),
+
+    cases: router({
+      list: adminAccessProcedure.query(() => listCases()),
+      get: adminAccessProcedure
+        .input(z.object({ id: z.string().trim().min(1).max(200) }))
+        .query(({ input }) => getCase(input.id)),
+      save: adminAccessProcedure
+        .input(caseSaveInput)
+        .mutation(({ input }) => saveCase(input)),
+      remove: adminAccessProcedure
+        .input(z.object({ id: z.string().trim().min(1).max(200) }))
+        .mutation(async ({ input }) => {
+          await deleteCase(input.id);
+          return { ok: true } as const;
+        }),
+      uploadImage: adminAccessProcedure
+        .input(imageUploadInput)
+        .mutation(({ input }) => uploadImage(input.dataUrl, input.filename)),
+    }),
   }),
 });
 

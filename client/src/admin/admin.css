@@ -1,0 +1,1066 @@
+/*
+ * DrainBear 後台設計系統
+ * 同公開網站同一套品牌語言：深藍「夜間值班」、紙白內容區、水流藍主色。
+ * 原則：字大、掣大、對比足夠——老闆唔使矇眼都睇得清。
+ */
+
+.admin-root {
+  --adm-ink: #0b132b;
+  --adm-ink-soft: #42516a;
+  --adm-muted: #66788f;
+  --adm-paper: #eef3f8;
+  --adm-card: #ffffff;
+  --adm-line: #dbe6f1;
+  --adm-line-strong: #c3d5e6;
+  --adm-blue: #0867c7;
+  --adm-blue-deep: #075493;
+  --adm-blue-soft: #e7f1fb;
+  --adm-green: #25d366;
+  --adm-green-ink: #0b5c2f;
+  --adm-green-soft: #e8faf0;
+  --adm-amber-soft: #fdf3d8;
+  --adm-amber-ink: #8a5b00;
+  --adm-red: #c03529;
+  --adm-red-soft: #fdeceb;
+  --adm-radius-card: 16px;
+  --adm-radius-control: 10px;
+  --adm-shadow:
+    0 1px 2px rgb(11 19 43 / 0.04), 0 10px 30px rgb(11 19 43 / 0.06);
+
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      1200px 500px at 85% -10%,
+      rgb(8 103 199 / 0.06),
+      transparent 60%
+    ),
+    var(--adm-paper);
+  color: var(--adm-ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK",
+    "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.admin-root ::selection {
+  background: #b8ddf4;
+}
+
+.adm-display {
+  font-family: "DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------- 版面 */
+
+.adm-shell {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.adm-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 16px;
+  background:
+    radial-gradient(
+      420px 260px at 20% 0%,
+      rgb(47 158 219 / 0.16),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #0c1e38 0%, #0b132b 100%);
+  color: #dce8f5;
+  overflow: hidden;
+}
+
+.adm-sidebar::after {
+  /* 水流紋：同一條公共網站嘅水線語言，收細到近乎質地 */
+  content: "";
+  position: absolute;
+  inset: auto -40px -60px -40px;
+  height: 200px;
+  background: repeating-linear-gradient(
+    -8deg,
+    transparent 0 26px,
+    rgb(255 255 255 / 0.035) 26px 27px
+  );
+  pointer-events: none;
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #2f9edb, #0867c7);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(8 103 199 / 0.45);
+}
+
+.adm-brand-name {
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.adm-brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #8fa9c5;
+  text-transform: uppercase;
+}
+
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-navbtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #b9cadd;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.adm-navbtn:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.adm-navbtn[data-active="true"] {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 3px 0 0 var(--adm-green);
+}
+
+.adm-navbtn svg {
+  flex: none;
+  opacity: 0.9;
+}
+
+.adm-sidebar-foot {
+  margin-top: auto;
+  padding: 12px 10px 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #7e94ad;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-sidebar-foot a {
+  color: #a9c4de;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.adm-main {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 44px);
+}
+
+.adm-content {
+  width: min(100%, 1060px);
+  margin-inline: auto;
+  padding-bottom: 40px;
+}
+
+/* ---------------------------------------------------------------- 頁頭 */
+
+.adm-pagehead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.adm-pagehead h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+  margin: 0 0 6px;
+}
+
+.adm-pagehead p {
+  margin: 0;
+  color: var(--adm-ink-soft);
+  font-size: 1.02rem;
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+.adm-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius-card);
+  box-shadow: var(--adm-shadow);
+}
+
+.adm-card-pad {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.adm-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- 按鈕 */
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--adm-radius-control);
+  border: 1px solid var(--adm-line-strong);
+  background: #fff;
+  color: var(--adm-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.adm-btn:hover {
+  background: #f4f8fc;
+}
+
+.adm-btn:active {
+  transform: translateY(1px);
+}
+
+.adm-btn:focus-visible,
+.adm-input:focus-visible,
+.adm-navbtn:focus-visible,
+.adm-seg button:focus-visible {
+  outline: 3px solid rgb(8 103 199 / 0.35);
+  outline-offset: 2px;
+}
+
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: linear-gradient(160deg, #0b74d8, var(--adm-blue));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px rgb(8 103 199 / 0.28);
+}
+
+.adm-btn-primary:hover {
+  background: linear-gradient(160deg, #0b74d8, var(--adm-blue-deep));
+}
+
+.adm-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--adm-ink-soft);
+}
+
+.adm-btn-ghost:hover {
+  background: rgb(11 19 43 / 0.05);
+}
+
+.adm-btn-danger {
+  background: var(--adm-red-soft);
+  border-color: #f3c9c5;
+  color: var(--adm-red);
+}
+
+.adm-btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.92rem;
+}
+
+.adm-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--adm-radius-control);
+  border: 1px solid var(--adm-line-strong);
+  background: #fff;
+  color: var(--adm-ink-soft);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- 表單 */
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-label {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+}
+
+.adm-label small {
+  font-weight: 500;
+  color: var(--adm-muted);
+  margin-left: 6px;
+}
+
+.adm-hint {
+  font-size: 0.85rem;
+  color: var(--adm-muted);
+}
+
+.adm-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: var(--adm-radius-control);
+  border: 1px solid var(--adm-line-strong);
+  background: #fff;
+  color: var(--adm-ink);
+  font-size: 1.02rem;
+  font-family: inherit;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.adm-input:focus {
+  border-color: var(--adm-blue);
+  box-shadow: 0 0 0 4px rgb(8 103 199 / 0.12);
+  outline: none;
+}
+
+textarea.adm-input {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+select.adm-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366788f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 42px;
+}
+
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.adm-span-2 {
+  grid-column: span 2;
+}
+
+/* ---------------------------------------------------------------- 統計 / 記分板 */
+
+.adm-scoreboard {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 8px;
+  border-radius: 20px;
+  padding: clamp(20px, 3.4vw, 30px);
+  background:
+    radial-gradient(
+      500px 220px at 90% -20%,
+      rgb(47 158 219 / 0.35),
+      transparent 65%
+    ),
+    linear-gradient(150deg, #0d2747 0%, #0b132b 70%);
+  color: #fff;
+  box-shadow: 0 18px 44px rgb(11 19 43 / 0.35);
+}
+
+.adm-scoreboard::after {
+  content: "";
+  position: absolute;
+  inset: auto -30px -46px -30px;
+  height: 120px;
+  background: repeating-linear-gradient(
+    -8deg,
+    transparent 0 22px,
+    rgb(255 255 255 / 0.05) 22px 23px
+  );
+  pointer-events: none;
+}
+
+.adm-score-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+}
+
+.adm-score-label {
+  font-size: 0.92rem;
+  color: #a9c4de;
+}
+
+.adm-score-value {
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-score-note {
+  font-size: 0.85rem;
+  color: #88a3bf;
+}
+
+.adm-statgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.adm-stat {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-stat-label {
+  font-size: 0.88rem;
+  color: var(--adm-muted);
+}
+
+.adm-stat-value {
+  font-size: 1.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-stat-sub {
+  font-size: 0.82rem;
+  color: var(--adm-muted);
+}
+
+/* ---------------------------------------------------------------- 控件：分段、chips、badge */
+
+.adm-seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--adm-line-strong);
+  background: #fff;
+}
+
+.adm-seg button {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--adm-ink-soft);
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-seg button[data-active="true"] {
+  background: var(--adm-ink);
+  color: #fff;
+}
+
+.adm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--adm-blue-soft);
+  color: var(--adm-blue-deep);
+  white-space: nowrap;
+}
+
+.adm-chip[data-tone="green"] {
+  background: var(--adm-green-soft);
+  color: var(--adm-green-ink);
+}
+
+.adm-chip[data-tone="amber"] {
+  background: var(--adm-amber-soft);
+  color: var(--adm-amber-ink);
+}
+
+.adm-chip[data-tone="grey"] {
+  background: #eef2f7;
+  color: var(--adm-ink-soft);
+}
+
+.adm-chip[data-tone="red"] {
+  background: var(--adm-red-soft);
+  color: var(--adm-red);
+}
+
+/* ---------------------------------------------------------------- 清單 rows */
+
+.adm-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--adm-line);
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+a.adm-row:hover {
+  border-color: var(--adm-line-strong);
+  box-shadow: var(--adm-shadow);
+}
+
+.adm-row + .adm-row {
+  margin-top: 10px;
+}
+
+.adm-row-thumb {
+  width: 108px;
+  height: 78px;
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #e6edf5;
+}
+
+.adm-row-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.adm-row-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0 0 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adm-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--adm-muted);
+}
+
+/* ---------------------------------------------------------------- 空狀態 / 錯誤 */
+
+.adm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: clamp(36px, 6vw, 60px) 24px;
+  border: 1.5px dashed var(--adm-line-strong);
+  border-radius: var(--adm-radius-card);
+  background: rgb(255 255 255 / 0.6);
+  color: var(--adm-ink-soft);
+}
+
+.adm-empty h3 {
+  margin: 6px 0 0;
+  font-size: 1.15rem;
+  color: var(--adm-ink);
+}
+
+.adm-empty p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.95rem;
+}
+
+.adm-error {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--adm-red-soft);
+  border: 1px solid #f3c9c5;
+  color: #7c221a;
+  font-size: 0.95rem;
+}
+
+.adm-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--adm-amber-soft);
+  border: 1px solid #ecd9a4;
+  color: var(--adm-amber-ink);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- 大版面：登上 / 表格 */
+
+.adm-list-stack > * + * {
+  margin-top: 12px;
+}
+
+.adm-panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.adm-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e9f0f7;
+  overflow: hidden;
+}
+
+.adm-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f9edb, var(--adm-blue));
+}
+
+/* ---------------------------------------------------------------- 圖片上載 */
+
+.adm-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  padding: 20px;
+  border: 1.5px dashed var(--adm-line-strong);
+  border-radius: 14px;
+  background: #f8fbfe;
+  color: var(--adm-muted);
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.adm-drop:hover {
+  border-color: var(--adm-blue);
+  background: var(--adm-blue-soft);
+  color: var(--adm-blue-deep);
+}
+
+.adm-upload-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--adm-line);
+}
+
+.adm-upload-preview img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.adm-upload-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.adm-upload-busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(11 19 43 / 0.45);
+  color: #fff;
+  font-weight: 700;
+  backdrop-filter: blur(1px);
+}
+
+.adm-thumbgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
+}
+
+.adm-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--adm-line);
+  background: #e6edf5;
+}
+
+.adm-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.adm-thumb-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(11 19 43 / 0.66);
+  color: #fff;
+  cursor: pointer;
+}
+
+.adm-addthumb {
+  aspect-ratio: 4 / 3;
+  border: 1.5px dashed var(--adm-line-strong);
+  border-radius: 12px;
+  background: #f8fbfe;
+  color: var(--adm-muted);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.adm-addthumb:hover {
+  border-color: var(--adm-blue);
+  color: var(--adm-blue-deep);
+}
+
+/* ---------------------------------------------------------------- 底部固定操作欄 */
+
+.adm-savebar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid var(--adm-line);
+  box-shadow: 0 18px 40px rgb(11 19 43 / 0.16);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------------------------------------------------------------- 登入頁 */
+
+.adm-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background: var(--adm-paper);
+}
+
+.adm-login-aside {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 5vw, 56px);
+  color: #e7f0f8;
+  background:
+    radial-gradient(
+      700px 420px at 85% -10%,
+      rgb(47 158 219 / 0.32),
+      transparent 60%
+    ),
+    linear-gradient(165deg, #0d2747 0%, #0b132b 72%);
+}
+
+.adm-login-aside::after {
+  content: "";
+  position: absolute;
+  inset: auto -80px -80px -80px;
+  height: 300px;
+  background: repeating-linear-gradient(
+    -7deg,
+    transparent 0 34px,
+    rgb(255 255 255 / 0.05) 34px 35px
+  );
+  pointer-events: none;
+}
+
+.adm-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-login-headline {
+  position: relative;
+  z-index: 1;
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  color: #fff;
+}
+
+.adm-login-headline span {
+  color: #7cc6f4;
+}
+
+.adm-login-foot {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  color: #93aecb;
+}
+
+.adm-login-main {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.adm-login-card {
+  width: min(100%, 420px);
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.adm-login-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.adm-login-sub {
+  margin: 0 0 26px;
+  color: var(--adm-ink-soft);
+  font-size: 0.98rem;
+}
+
+/* ---------------------------------------------------------------- 查詢卡 */
+
+.adm-inquiry {
+  padding: 18px;
+}
+
+.adm-inquiry[data-unread="true"] {
+  border-left: 4px solid var(--adm-blue);
+  background: linear-gradient(180deg, #f6faff, #fff 45%);
+}
+
+.adm-inquiry-phone {
+  font-size: 1.28rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-bigline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------- 回應式 */
+
+@media (max-width: 1080px) {
+  .adm-statgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-panel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 940px) {
+  .adm-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-sidebar {
+    display: none;
+  }
+
+  .adm-main {
+    padding: 18px 16px 96px;
+  }
+
+  .adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin: -18px -16px 18px;
+    padding: 12px 16px;
+    background: rgb(11 19 43 / 0.97);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  .adm-bottomnav {
+    display: grid !important;
+    position: fixed;
+    z-index: 50;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: #0b132b;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .adm-bottomnav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 7px 4px;
+    color: #93aecb;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+
+  .adm-bottomnav a[data-active="true"] {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .adm-scoreboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-login-aside {
+    min-height: 260px;
+    padding: 26px 22px;
+  }
+
+  .adm-login-headline {
+    font-size: 1.9rem;
+    max-width: 24ch;
+  }
+
+  .adm-login-foot {
+    display: none;
+  }
+
+  .adm-login-main {
+    padding: 22px 16px 40px;
+  }
+
+  .adm-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-span-2 {
+    grid-column: span 1;
+  }
+
+  .adm-row {
+    align-items: flex-start;
+  }
+
+  .adm-row-thumb {
+    width: 84px;
+    height: 64px;
+  }
+
+  .adm-savebar {
+    bottom: 74px;
+  }
+}
+
+.adm-topbar {
+  display: none;
+}
+
+.adm-bottomnav {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

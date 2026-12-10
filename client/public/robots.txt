@@ -15,6 +15,7 @@ User-agent: Perplexity-User
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 Sitemap: https://drainbearhk.com/sitemap.xml
 Sitemap: https://drainbearhk.com/video-sitemap.xml
