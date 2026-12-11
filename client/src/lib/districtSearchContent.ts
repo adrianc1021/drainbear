@@ -675,11 +675,11 @@ export const DISTRICT_SEARCH_CONTENT = {
     ],
   },
   "tsuen-wan": {
-    metaTitle: "荃灣通渠｜工廈改裝、屋苑與村屋入口｜通渠熊",
+    metaTitle: "荃灣通渠｜屋苑、工廈及村屋上門安排｜通渠熊",
     leadDescription:
-      "荃灣、深井及老圍通渠，了解工廈用途改動後的排水檢查、住宅鋅盤接駁及村屋設備入口。馬灣位置另確認車輛與工具運送安排。",
+      "荃灣、深井及老圍嘅屋苑、工廈同村屋均可查詢通渠。傳地區、塞渠位置及相片，先確認上門安排；如涉及屋苑共用渠或工廈貨梯，請一併交代進場條件。",
     metaDescription:
-      "荃灣、深井及老圍通渠，了解工廈用途改動後的排水檢查、住宅鋅盤接駁及村屋設備入口。馬灣位置另確認車輛與工具運送安排。",
+      "荃灣、深井及老圍嘅屋苑、工廈同村屋均可查詢通渠。傳地區、塞渠位置及相片，先確認上門安排；如涉及屋苑共用渠或工廈貨梯，請一併交代進場條件。",
     articleTitle: "荃灣不同樓型，通渠前先交代曾經改過甚麼",
     intro: [
       "荃灣工廈工作室、街舖及住宅可能在裝修時移動洗滌設備。去水變慢如果在改裝後才開始，查詢時應把改動前後的設備位置一併交代，而非直接假設是油垢。",
@@ -749,6 +749,10 @@ export const DISTRICT_SEARCH_CONTENT = {
       {
         q: "馬灣通渠能否按一般市區安排？",
         a: "需要另確認車輛、工具運送及屋苑進場規定。先提供具體位置及工作範圍，團隊再確認可行時間。",
+      },
+      {
+        q: "荃灣屋苑安排上門通渠，要先通知管理處嗎？",
+        a: "如果只係單位內一個去水位塞，可以先問管理處有冇訪客登記、工具搬運或施工時段規定。若多戶同時倒灌，或者要由共用檢修口入手，就先通知管理處，交代受影響樓層同位置，請佢哋確認邊個可以開門同安排進場。",
       },
     ],
     serviceSlugs: [
@@ -1894,6 +1898,7 @@ export const DISTRICT_SEARCH_CONTENT = {
 
 /** Only individually revised pages receive the current editorial date. */
 export function districtContentDate(slug: string) {
+  if (slug === "tsuen-wan") return "2026-12-11";
   if (["north-point", "causeway-bay", "central-western"].includes(slug))
     return "2026-11-03";
   if (
