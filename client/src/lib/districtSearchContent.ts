@@ -118,8 +118,8 @@ export const DISTRICT_SEARCH_CONTENT = {
     ],
   },
   "sha-tin": {
-    pageHeading: "沙田、大圍及火炭通渠",
-    metaTitle: "沙田、火炭通渠｜屋苑積水、工廈支渠及村屋｜通渠熊",
+    pageHeading: "沙田、馬鞍山、大圍及火炭通渠",
+    metaTitle: "沙田通渠｜馬鞍山、大圍及火炭上門安排｜通渠熊",
     leadDescription:
       "沙田、大圍、火炭及馬鞍山通渠 HK$300 起。住宅去水慢、工廈洗滌位淤塞或村屋倒灌，傳相片及入口資料，查詢處理工序與上門時間。",
     metaDescription:
@@ -209,6 +209,10 @@ export const DISTRICT_SEARCH_CONTENT = {
       {
         q: "火炭工廈通渠，可以只報一個總價嗎？",
         a: "先交代洗滌設備、隔油設施、可用入口及貨梯時段。通渠熊 HK$300 起，需了解堵塞範圍、工具與拆裝需要後確認總價；隔油池清理與下游疏通應分清工序。",
+      },
+      {
+        q: "租住馬鞍山屋苑，上門通渠前要同業主確認咩？",
+        a: "先把受影響位置同已有相片交畀業主，確認由邊個安排上門、確認報價同付款。有上次維修紀錄亦可以一併提供。如果師傅建議拆裝坐廁或喉件，先確認工序及所需同意，再安排動工；多戶同時倒灌或涉及共用喉管，就請管理處協調檢查入口。",
       },
     ],
     serviceSlugs: [
@@ -1898,6 +1902,7 @@ export const DISTRICT_SEARCH_CONTENT = {
 
 /** Only individually revised pages receive the current editorial date. */
 export function districtContentDate(slug: string) {
+  if (slug === "sha-tin") return "2026-12-13";
   if (slug === "tsuen-wan") return "2026-12-11";
   if (["north-point", "causeway-bay", "central-western"].includes(slug))
     return "2026-11-03";
@@ -1912,7 +1917,6 @@ export function districtContentDate(slug: string) {
     "causeway-bay",
     "tai-po",
     "yuen-long",
-    "sha-tin",
     "mong-kok",
     "tuen-mun",
     "north-point",
