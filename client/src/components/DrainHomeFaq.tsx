@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   {
     question: "通渠通常要做幾耐？會唔會影響營業？",
     answer:
-      "時間取決於堵塞範圍、入口、是否需要拆裝及所用方法，未檢查前不能只憑服務名稱定出完工時間。食肆或商舖請提供營業時段及可停用的設備，動工前確認工作區域、用水限制與測試安排。",
+      "通渠需時要視乎堵塞範圍、施工入口同有冇需要拆裝。食肆或商舖可先提供營業時段，動工前請師傅確認邊啲設備要暫停用水。例如廚房鋅盤塞咗，可以問洗碗機有冇接駁同一段渠、施工期間能否照用。完工後先試水，再確認受影響嘅設備幾時可以恢復使用。",
   },
   {
     question: "點樣確認通渠完成？",
@@ -100,6 +100,13 @@ export default function DrainHomeFaq() {
                   <ChevronDown aria-hidden="true" />
                 </summary>
                 <p>{item.answer}</p>
+                {item === FAQ_ITEMS[8] ? (
+                  <nav className="home-faq-links" aria-label="食肆通渠安排">
+                    <Link href="/customers/restaurants">
+                      食肆通渠：查看進場及查詢準備
+                    </Link>
+                  </nav>
+                ) : null}
                 {item === FAQ_ITEMS[2] ? (
                   <nav
                     className="home-faq-links"
