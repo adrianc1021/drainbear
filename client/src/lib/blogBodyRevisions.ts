@@ -91,8 +91,33 @@ export function reviseBlogBody(
     );
   }
   if (slug === "washing-machine-drain-backflow-causes-fixes") {
+    const causeIndex = original.findIndex(
+      block =>
+        block._type === "block" &&
+        (block as PortableTextBlock).style === "h2" &&
+        (block as PortableTextBlock).children.map(span => span.text).join("") ===
+          "常見成因"
+    );
+    const sourceKey = "washing-machine-first-water-source";
+    const body = original.slice();
+    if (causeIndex >= 0 && !body.some(block => block._key === sourceKey)) {
+      body.splice(causeIndex, 0, {
+        _type: "block",
+        _key: sourceKey,
+        style: "normal",
+        markDefs: [],
+        children: [
+          {
+            _type: "span",
+            _key: `${sourceKey}-text`,
+            text: "報修時，先講水從邊度出：如果只見機門或機底漏水，先請電器維修檢查機身同外露接駁。排水時牆身去水口溢水，就先查排水接口同附近支渠；如果水喺地台去水口冒出，就要查相連嘅下游渠段。用已見到嘅位置描述就可以，毋須再開機排水確認。",
+            marks: [],
+          },
+        ],
+      });
+    }
     const bathroom = appendServiceLink(
-      original,
+      body,
       "3ab44544e05f",
       "洗衣機、洗手盆和地台去水有時共用",
       "地台去水冒水或浴室支渠受影響，可",
