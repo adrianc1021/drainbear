@@ -52,6 +52,21 @@ const original: SanityBlogBodyBlock[] = [
 ];
 
 describe("published article service entrances", () => {
+  it("shows the washing machine water-source advice before the causes once", () => {
+    const slug = "washing-machine-drain-backflow-causes-fixes";
+    const heading: PortableTextBlock = {
+      _type: "block",
+      _key: "causes",
+      style: "h2",
+      children: [{ _type: "span", text: "常見成因", marks: [] }],
+    };
+    const revised = reviseBlogBody(slug, [heading, ...original]);
+
+    expect(revised[1]).toEqual(heading);
+    expect(JSON.stringify(revised[0])).toContain("牆身去水口溢水");
+    expect(reviseBlogBody(slug, revised)).toEqual(revised);
+  });
+
   it("preserves CMS text, formatting and images without mutation or duplicate service links", () => {
     const saved = structuredClone(original);
     const revised = reviseBlogBody(
