@@ -72,6 +72,10 @@ export default function Guide() {
             同樣是去水慢，可能只涉及一個隔氣，也可能要檢查共用管段。 HK$300
             起並非固定套餐；適用工序及最終總收費須按現場確認。
           </p>
+          <nav className="related-inline" aria-label="報價指南快速連結">
+            <a href="#quote-confirm-heading">上門前要問清嘅收費</a>
+            <a href="#quote-faq-heading">起步價、拆裝同追加費用問答</a>
+          </nav>
           <p className="mt-4 leading-relaxed text-navy/75">
             查詢廚房鋅盤通渠時，可先拍下盆底去水喉及櫃內入口。師傅會按堵塞位置、是否需要拆裝及試水範圍確認總額。
             <Link
@@ -171,9 +175,12 @@ export default function Guide() {
           <CustomerPaths illustrated compact />
         </div>
       </section>
-      <section className="brand-section brand-section--soft">
+      <section
+        className="brand-section brand-section--soft"
+        aria-labelledby="quote-faq-heading"
+      >
         <div className="container brand-narrow">
-          <h2>關於通渠報價，你可能想問</h2>
+          <h2 id="quote-faq-heading">關於通渠報價，你可能想問</h2>
           <div className="brand-faq">
             {ANSWERS.map(item => (
               <details key={item.id} id={item.id}>
