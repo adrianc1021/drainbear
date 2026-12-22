@@ -5,6 +5,11 @@ import { getServiceVisual } from "@/lib/serviceVisuals";
 
 const problems = [
   {
+    label: "坐廁塞咗，沖水後水位升高",
+    service: "坐廁通渠",
+    slug: "toilet-unblocking",
+  },
+  {
     label: "鋅盤積水，洗碗後去水慢",
     service: "鋅盤通渠",
     slug: "kitchen-sink-unblocking",
