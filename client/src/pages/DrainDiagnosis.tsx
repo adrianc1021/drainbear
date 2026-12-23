@@ -179,14 +179,6 @@ export default function DrainDiagnosis() {
         path="/drain-diagnosis"
         keywords="渠務問題判斷, 去水慢原因, 通渠診斷, 污水倒灌, 塞廁所, 企缸塞, 鋅盤去水慢"
         breadcrumbs={CRUMBS}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "渠務問題快速判斷",
-          description:
-            "根據堵塞位置、症狀、影響範圍及現場風險提供初步處理方向。",
-          url: "https://drainbearhk.com/drain-diagnosis",
-        }}
       />
       <div>
         <div className="site-hero-shell">

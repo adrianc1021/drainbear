@@ -48,7 +48,7 @@
 }
 
 .adm-display {
-  font-family: "DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.2;

@@ -379,6 +379,12 @@ function getSitemapEntries(
   blogEntries: PublishedBlogEntry[],
   caseEntries: PublishedCaseEntry[]
 ): SitemapEntry[] {
+  const serviceRevisions: Record<string, string> = {
+    "bathroom-drain-unblocking": "2026-11-20",
+    "kitchen-sink-unblocking": "2026-11-20",
+    "sewage-backflow": "2026-12-23",
+    "high-pressure-jetting": "2026-12-23",
+  };
   const entries: SitemapEntry[] = [
     ...RESOURCE_ROUTES.map(route => ({
       route,
@@ -394,7 +400,7 @@ function getSitemapEntries(
     })),
     {
       route: "/",
-      lastmod: "2026-11-20",
+      lastmod: "2026-12-23",
       changefreq: "weekly",
       priority: "1.0",
     },
@@ -408,9 +414,10 @@ function getSitemapEntries(
     { route: "/service-process", changefreq: "monthly", priority: "0.8" },
     ...SERVICE_SLUGS.map(slug => ({
       route: `/services/${slug}`,
-      lastmod: ["bathroom-drain-unblocking", "kitchen-sink-unblocking", "sewage-backflow", "high-pressure-jetting"].includes(slug)
-        ? latestEditorialDate(COMPANY_GUIDE_LINKS_UPDATED, "2026-11-20")
-        : COMPANY_GUIDE_LINKS_UPDATED,
+      lastmod: latestEditorialDate(
+        serviceRevisions[slug],
+        COMPANY_GUIDE_LINKS_UPDATED
+      ),
       changefreq: "monthly" as const,
       priority: "0.8",
     })),
@@ -752,9 +759,19 @@ async function prerender() {
               | undefined;
             main
               ?.querySelectorAll(
-                "script, style, video, [hidden], [aria-hidden='true'], [data-aeo-exclude], .contact-actions"
+                "script, style, video, nav[aria-label='麵包屑導航'], .home-hero button, [hidden], [aria-hidden='true'], [data-aeo-exclude], .contact-actions"
               )
               .forEach(node => node.remove());
+            // Keep headings, list items and paragraphs separate even on a
+            // detached clone, where innerText behaves like textContent.
+            main
+              ?.querySelectorAll(
+                "h1, h2, h3, h4, h5, h6, p, li, summary, dt, dd, th, td, a, a > span, button, br, div, section, figcaption"
+              )
+              .forEach(node => {
+                node.before(" ");
+                node.after(" ");
+              });
             return {
               route,
               url:

@@ -1,11 +1,4 @@
 /* B: light and water. One homepage system; original source material is retained. */
-@font-face {
-  font-family: "DrainBear Display";
-  src: url("/fonts/drainbear-hk-display.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
 .home-page {
   --home-night: #09294c;
   --home-blue: #0867c7;
@@ -15,7 +8,7 @@
   color: var(--home-night);
 }
 .home-page :is(h1, h2, h3) {
-  font-family: "DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.025em;
   text-wrap: balance;

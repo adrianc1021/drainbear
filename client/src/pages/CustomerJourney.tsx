@@ -6,7 +6,7 @@ import { EditorialPageHero } from "@/components/editorial/SiteEditorial";
 import InquiryContactPanel from "@/components/InquiryContactPanel";
 import RelatedCaseRecords from "@/components/RelatedCaseRecords";
 import SEO from "@/components/SEO";
-import { BUSINESS_ID, SITE_URL } from "@/config/site";
+import { SITE_URL } from "@/config/site";
 import { getServicePage } from "@/lib/serviceData";
 import { getCustomerJourney } from "@shared/customerJourneys";
 import { ArrowRight } from "lucide-react";
@@ -32,14 +32,6 @@ export default function CustomerJourney() {
         path={path}
         breadcrumbs={crumbs}
         jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": `${SITE_URL}${path}#webpage`,
-            url: `${SITE_URL}${path}`,
-            name: customer.title,
-            about: { "@id": BUSINESS_ID },
-          },
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",

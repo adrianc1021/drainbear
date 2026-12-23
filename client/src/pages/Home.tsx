@@ -27,7 +27,7 @@ import {
 
 const HOME_TITLE = "香港通渠公司｜住宅、食肆及物業通渠｜通渠熊";
 const HOME_DESCRIPTION =
-  "通渠熊為香港住宅、食肆及物業處理坐廁、鋅盤、地渠及主渠淤塞。通渠 HK$300 起，到場說明工序及總額，確認後才動工。可查看施工及試水紀錄，電話及 WhatsApp 24 小時接受查詢。";
+  "通渠熊為香港住宅、食肆同大廈疏通坐廁、鋅盤、地渠同主渠。HK$300 起，到場確認工序同總額先動工。電話及 WhatsApp 24 小時接受查詢。";
 
 const HOME_FAQ_JSONLD = {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@ const PROCESS = [
   {
     icon: MessageSquareText,
     title: "提供現場資料",
-    description: "提供地區、受影響位置及相片或短片。",
+    description: "講低地區、淤塞位置，有相片或短片可一併傳送。",
   },
   {
     icon: CalendarClock,
@@ -59,7 +59,7 @@ const PROCESS = [
   {
     icon: Droplets,
     title: "疏通及測試去水",
-    description: "按現場條件疏通，完成後測試相關去水位置。",
+    description: "疏通後試水，檢查去水速度同有冇倒灌。",
   },
 ] as const;
 
@@ -118,9 +118,9 @@ export default function Home() {
           <div className="home-arrangement__intro">
             <div>
               <h2 id="home-process-heading">
-                通渠有工序，
+                由報價到試水，
                 <br />
-                做事有交代。
+                通渠有咩步驟？
               </h2>
             </div>
             <Link href="/service-process">
@@ -160,7 +160,7 @@ export default function Home() {
           關於通渠熊 <ArrowRight aria-hidden="true" />
         </Link>
         <Link href="/guide">
-          通渠查詢資料
+          通渠收費及報價
           <ArrowRight aria-hidden="true" />
         </Link>
         <Link href="/answers">

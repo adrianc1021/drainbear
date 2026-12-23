@@ -24,14 +24,14 @@ const SERVICES = [
   {
     slug: "toilet-unblocking",
     title: "坐廁通渠",
-    copy: "沖水不去、水位升高。",
+    copy: "沖廁後水位升高，廁紙沖唔走。",
     icon: ToiletIcon,
     image: "toilet",
   },
   {
     slug: "kitchen-sink-unblocking",
     title: "鋅盤通渠",
-    copy: "鋅盤積水、去水慢。",
+    copy: "洗碗時積水，去水慢。",
     icon: CookingPot,
     image: "sink",
   },
@@ -45,7 +45,7 @@ const SERVICES = [
   {
     slug: "sewage-backflow",
     title: "主渠倒灌",
-    copy: "多個去水位同時倒灌。",
+    copy: "多個去水位同時冒污水。",
     icon: Waves,
     image: "main",
   },
@@ -56,7 +56,7 @@ export default function HomeServiceRows() {
     <section className="home-service-rows" aria-labelledby="home-range-heading">
       <div className="container">
         <div className="section-heading">
-          <h2 id="home-range-heading">塞渠問題，逐個睇清楚。</h2>
+          <h2 id="home-range-heading">邊度塞渠？</h2>
           <Link href="/services">
             全部通渠服務 <ArrowUpRight aria-hidden="true" />
           </Link>
