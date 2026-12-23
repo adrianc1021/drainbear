@@ -31,6 +31,7 @@ export const PRICE_GUIDE_REVISION: BlogPost = {
     {
       type: "p",
       text: "假設鋅盤去水慢，一份報價只寫「通鋅盤」，另一份寫明「拆洗隔氣、裝回後放水試漏」。先問第一間包唔包拆裝同試水，再比較總額。如果拆開先發現塞喺後面條支喉，就要再問清楚處理嗰段喉要幾錢。",
+      link: { label: "睇上門前要問清嘅收費清單", href: "/guide#quote-confirm-heading" },
     },
     {
       type: "list",
