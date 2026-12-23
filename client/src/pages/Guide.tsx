@@ -59,7 +59,8 @@ export default function Guide() {
           kicker="查詢與報價"
           title={
             <>
-              通渠收費 <span className="whitespace-nowrap">HK$300 起</span>
+              <span className="whitespace-nowrap">通渠收費</span>{" "}
+              <span className="whitespace-nowrap">HK$300 起</span>
             </>
           }
           description="實際通渠價錢視乎塞喺邊段喉、需唔需要拆裝同用咩設備。師傅到場檢查後會報總額，你確認先動工。"
