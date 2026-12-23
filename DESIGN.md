@@ -25,36 +25,36 @@ colors:
   brand-green: "#25d366"
 typography:
   display:
-    fontFamily: '"DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "clamp(3rem, 6.2vw, 6rem)"
     fontWeight: 900
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   display-mobile:
-    fontFamily: '"DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "clamp(2rem, 10.6vw, 3rem)"
     fontWeight: 900
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: '"DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "clamp(1.7rem, 3.2vw, 3rem)"
     fontWeight: 900
     lineHeight: 1.35
     letterSpacing: "-0.025em"
   title-service:
-    fontFamily: '"DrainBear Display", "Noto Sans HK", "PingFang HK", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "clamp(1.4rem, 2.8vw, 2.4rem)"
     fontWeight: 900
     lineHeight: 1.4
     letterSpacing: "-0.025em"
   body:
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
   label:
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif'
+    fontFamily: '"DrainBear HK", "DrainBear HK Extra", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif'
     fontSize: "0.95rem"
     fontWeight: 700
     lineHeight: 1.7
@@ -157,9 +157,7 @@ components:
 
 ## Typography
 
-**Display Font:** `DrainBear Display` 是自託管 Noto Sans HK 900 的 CSS 名稱；fallback 為 `Noto Sans HK`, `PingFang HK`, `sans-serif`。
-
-**Body Font:** 既有 `--font-sans` 平台字體堆疊，前置 `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`，保留香港繁體 fallback。
+**香港繁體字型**　標題和內文共用自託管 Noto Sans HK 可變字型（100–900）。首頁常用字由 DrainBear HK 載入，其餘字由同一字型的 DrainBear HK Extra 子集補足。
 
 **Character:** 有份量的香港繁體標題配合輕量正文。首頁 h1–h3 採 900 字重與 -0.025em 字距；正文保留行距，不用字體效果取代資訊層次。
 
@@ -259,7 +257,7 @@ AI 品牌插圖以白熊、藍色工作服及立體紙藝延續既有文章世�
 
 - **Do** 保留首頁白熊主視覺和原始 Logo、施工影片及文章素材。
 - **Do** 在冷白區用深藍正文，在深藍區用白色或已實作的淡藍文字。
-- **Do** 新增標題時更新 Noto Sans HK 900 字體子集，或驗證缺字的既有 fallback；現有 353 字子集不是完整 CJK 字庫。
+- **Do** 新增文字後檢查字形覆蓋。如有缺字，在預渲染後用 scripts/subset-hk-fonts.py 更新兩個子集，再重新建置。
 - **Do** 保留至少 44px 操作區、鍵盤焦點、動效暫停、減少動態支援及無 JavaScript 可讀內容。
 - **Do** 沿用首頁 CSS 範圍，修改共用樣式時另外核對內頁。
 - **Do** 以短用途及清楚操作維持閱讀層次，將完整設備限制放入可開啟、可連結及無 JavaScript 可讀的原生收合。

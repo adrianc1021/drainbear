@@ -1,4 +1,3 @@
-import { STARTING_PRICE_LINE } from "../../../shared/pricing";
 import {
   QUOTATION_GUIDE_UPDATED,
   QUOTATION_GUIDE_TITLE,
@@ -57,32 +56,33 @@ export default function Guide() {
       <div className="site-hero-shell">
         <Breadcrumbs items={CRUMBS} tone="dark" />
         <EditorialPageHero
-          priceLabel={STARTING_PRICE_LINE}
           kicker="查詢與報價"
-          title="通渠收費 HK$300 起，先問清工序與總額。"
-          description="起步價不是每宗工程的固定總價。先傳地區及相片了解處理方向，現場檢查後確認工序與總收費，雙方同意才動工。"
+          title={
+            <>
+              <span className="whitespace-nowrap">通渠收費</span>{" "}
+              <span className="whitespace-nowrap">HK$300 起</span>
+            </>
+          }
+          description="實際通渠價錢視乎塞喺邊段喉、需唔需要拆裝同用咩設備。師傅到場檢查後會報總額，你確認先動工。"
           contactLocation="guide_hero"
         />
       </div>
       <section className="brand-section" aria-labelledby="quote-scope-heading">
         <div className="container brand-narrow">
-          <p className="brand-eyebrow">起步價與實際工序</p>
-          <h2 id="quote-scope-heading">通渠報價，要看今次處理甚麼。</h2>
+          <h2 id="quote-scope-heading">點解同樣去水慢，通渠價錢會唔同？</h2>
           <p className="brand-section-description">
-            同樣是去水慢，可能只涉及一個隔氣，也可能要檢查共用管段。 HK$300
-            起並非固定套餐；適用工序及最終總收費須按現場確認。
+            例如鋅盤去水慢，可能只需拆洗盆底隔氣。如果連地渠都冒水，就要檢查共用支喉。兩種情況嘅施工範圍同收費可以唔同。
           </p>
           <nav className="related-inline" aria-label="報價指南快速連結">
             <a href="#quote-confirm-heading">上門前要問清嘅收費</a>
             <a href="#quote-faq-heading">起步價、拆裝同追加費用問答</a>
           </nav>
           <p className="mt-4 leading-relaxed text-navy/75">
-            查詢廚房鋅盤通渠時，可先拍下盆底去水喉及櫃內入口。師傅會按堵塞位置、是否需要拆裝及試水範圍確認總額。
             <Link
               href="/blog/hong-kong-drain-cleaning-price-guide"
               className="font-bold text-wagreen-dark underline underline-offset-4"
             >
-              查看通渠熊現行起步收費及報價條件
+              比較坐廁、鋅盤同主渠嘅報價例子
             </Link>
           </p>
           <div className="mt-8 space-y-8">
@@ -108,7 +108,7 @@ export default function Guide() {
         aria-labelledby="quote-confirm-heading"
       >
         <div className="container brand-narrow">
-          <h2 id="quote-confirm-heading">確認報價前，逐項問清楚。</h2>
+          <h2 id="quote-confirm-heading">上門、動工同完工時要問咩？</h2>
           <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-navy/75">
             <li>
               預約上門：問清上門檢查費，分開確認檢查後唔動工同動工後未能疏通點計。
@@ -128,7 +128,7 @@ export default function Guide() {
       </section>
       <section className="brand-section" aria-labelledby="quote-cases-heading">
         <div className="container brand-narrow">
-          <h2 id="quote-cases-heading">從真實工程，了解工序差別。</h2>
+          <h2 id="quote-cases-heading">拆喉同高壓清洗有咩分別？</h2>
           <p className="brand-section-description">
             以下紀錄展示實際處理方法，並非價目表；個別案例不能當成其他工程的報價或結果保證。
           </p>
@@ -180,7 +180,7 @@ export default function Guide() {
         aria-labelledby="quote-faq-heading"
       >
         <div className="container brand-narrow">
-          <h2 id="quote-faq-heading">關於通渠報價，你可能想問</h2>
+          <h2 id="quote-faq-heading">通渠收費常見問題</h2>
           <div className="brand-faq">
             {ANSWERS.map(item => (
               <details key={item.id} id={item.id}>

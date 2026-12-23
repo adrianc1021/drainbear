@@ -42,6 +42,8 @@ async function verifyAeo() {
     assert(!/<meta[^>]*name="robots"[^>]*content="noindex/i.test(html));
     assert(index.includes(page.url), "index source link");
     assert(full.includes(page.text), "full public text");
+    assert(!/暫停動效|啟動動效/.test(page.text), "exclude animation controls");
+    assert(!page.text.startsWith("首頁"), "exclude breadcrumb navigation");
     const nodes = graphNodes(page.structuredData);
     for (const node of nodes.filter(node =>
       ["Service", "Article"].includes(String(node["@type"]))

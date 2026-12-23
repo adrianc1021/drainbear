@@ -41,7 +41,7 @@ export default function HomeCompanyIntro() {
           <div>
             <h2 id="home-company-heading">邊個位置塞咗？</h2>
             <p className="home-company-intro__lead" id="company-home-services">
-              通渠熊為香港住宅、食肆同物業處理坐廁、鋅盤、地渠同主渠淤塞。報價前可以先講邊度去水慢、其他去水位有冇一齊受影響，方便師傅收窄要檢查嘅範圍。
+              只係一個去水位慢，定幾處一齊塞？如果有污水湧出，先停用受影響嘅設備，唔好再放水測試。
             </p>
             <nav
               aria-label="按淤塞位置查看通渠服務"
@@ -74,7 +74,7 @@ export default function HomeCompanyIntro() {
             />
             <figcaption>
               <h3>櫃底去水喉點樣處理？</h3>
-              <p>呢段現場片影到師傅喺櫃底操作線材，下面放咗容器接水。</p>
+              <p>師傅喺去水喉下放容器接水，再用線材疏通。</p>
               <Link href="/cases/under-sink-drain-line-operation">
                 睇 7 秒施工片段 <ArrowRight aria-hidden="true" />
               </Link>
@@ -86,7 +86,7 @@ export default function HomeCompanyIntro() {
             <h3>揀通渠公司，上門前點樣格價？</h3>
             <p>
               {STARTING_PRICE_LINE}
-              。先問清上門檢查、拆裝同試水包唔包括在內。師傅到場確認入口同堵塞範圍後，會講明工序同收費，等你確認先動工。
+              。確認總額前，問清楚包唔包上門檢查、拆裝同試水。
             </p>
             <Link href="/blog/choosing-professional-drain-company">
               揀通渠公司：報價同施工紀錄點比較
@@ -95,7 +95,7 @@ export default function HomeCompanyIntro() {
           <section id="company-home-coverage">
             <h3>屋苑、食肆點安排上門？</h3>
             <p>
-              港島、九龍、新界及離島均接受查詢。傳相時一併講低地區、入口位置、管理處准許施工嘅時段，方便確認人手、設備同到場時間。
+              港九、新界及離島均接受查詢。預約時請講低地區、入口位置同管理處准許施工嘅時段。
             </p>
             <Link href="/areas">查看服務地區</Link>
           </section>

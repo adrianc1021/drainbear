@@ -1,17 +1,16 @@
 import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 
-export const QUOTATION_GUIDE_UPDATED = "2026-12-10";
+export const QUOTATION_GUIDE_UPDATED = "2026-12-23";
 export const QUOTATION_GUIDE_TITLE =
-  "通渠收費及報價 HK$300 起｜工序、拆裝與費用確認｜通渠熊";
-export const QUOTATION_GUIDE_DESCRIPTION =
-  `通渠服務 ${STARTING_PRICE_LABEL}。預約前核對上門檢查費，問清檢查後唔做或未能疏通點計。動工前再確認總額包唔包拆裝同完工試水。`;
+  "通渠價錢 HK$300 起｜上門檢查、拆裝及試水收費｜通渠熊";
+export const QUOTATION_GUIDE_DESCRIPTION = `香港通渠收費 ${STARTING_PRICE_LABEL}。按坐廁、鋅盤、主渠及高壓清洗比較報價，了解檢查後唔做、未能疏通或中途要加做工序點計。`;
 
 /** Confirmed starting quote only; no unverified package inclusions or price ranges. */
 export const QUOTATION_ANSWERS = [
   {
     id: "quote-context",
     question: "通渠幾錢起？起步價是否就是最終收費？",
-    answer: `通渠熊全線通渠服務 ${STARTING_PRICE_LABEL}。起步價不是每宗工程的固定總價，也不代表包括所有檢查、拆裝或設備。先提供地區、受影響位置及相片；師傅現場檢查後說明工序與總收費，雙方確認才動工。`,
+    answer: `通渠熊全線通渠服務 ${STARTING_PRICE_LABEL}，實際總額要視乎現場工序。請先核對上門檢查、拆裝、設備同試水費用，確認總額先動工。`,
   },
   {
     id: "kitchen-sink-quote",
@@ -61,7 +60,7 @@ export const QUOTATION_SCOPES = [
   {
     title: "主渠及高壓通渠報價",
     detail:
-      "格價時，先請兩間公司按同一段渠列明起點、終點同清洗範圍，再問總額有冇包括設備搬運、供水、清走泥沙同完工試水。如果要用公用水源或經共用通道搬工具，先同管理處確認由邊個安排，並問清有冇額外費用。",
+      "先按同一段渠嘅起點同終點格價，再問清設備搬運、供水、清泥沙同試水點計。要用公用水源或通道，先同管理處確認安排。",
     href: "/services/high-pressure-jetting#service-answer-4",
     label: "查看高壓通渠收費及報價項目",
   },

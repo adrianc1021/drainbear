@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* One variable typeface. Load the second subset only for less common glyphs. */
+@font-face {
+  font-family: "DrainBear HK";
+  src: url("./fonts/drainbear-hk-core.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DrainBear HK Extra";
+  src: url("./fonts/drainbear-hk-extra.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -20,12 +35,8 @@
   --color-wagreen-dark: var(--wagreen-dark);
   --color-safety: var(--safety);
   --color-mist: var(--mist);
-  --font-display:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK",
-    "Noto Sans HK", "Microsoft JhengHei", sans-serif;
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK",
-    "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+  --font-display: var(--font-hk);
+  --font-sans: var(--font-hk);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -61,6 +72,10 @@
 }
 
 :root {
+  --font-hk: "DrainBear HK", "DrainBear HK Extra", "Noto Sans HK",
+    "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-sans: var(--font-hk);
+  --font-display: var(--font-hk);
   /* 品牌色 */
   --navy: #0b132b;
   --navy-light: #1c2541;

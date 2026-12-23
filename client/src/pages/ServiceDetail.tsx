@@ -98,7 +98,7 @@ export default function ServiceDetail() {
     <div className="phase4-service-detail" data-phase4-page="service-detail">
       <SEO
         title={service.title}
-        description={`${service.description} ${STARTING_PRICE_LINE}，立即查詢。`}
+        description={serviceJsonLd.description}
         path={path}
         image={serviceSocialImage}
         imageAlt={BRAND_SOCIAL_ALT}

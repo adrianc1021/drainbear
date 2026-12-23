@@ -73,7 +73,7 @@ export const SERVICE_PROBLEM_GUIDES: Record<string, ServiceProblemGuide> = {
   },
   "sewage-backflow": {
     intro:
-      "低層地台、坐廁或鋅盤湧出污水，先停用受影響設備。自己單位、樓上用水或多戶同時出問題，檢查方向不同；傳樓層及倒灌位置，查詢處理安排。",
+      "地渠、坐廁或鋅盤冒污水，先停用相連設備，遠離污水同電器。如果冇用水都繼續倒灌，或鄰居都有同樣情況，立即通知管理處檢查共用渠。",
     firstHeading: "污水倒灌，首先點控制情況？",
     firstSteps: [
       "暫停受影響設備用水，通知同住者，避免接觸污水。",
@@ -93,7 +93,7 @@ export const SERVICE_PROBLEM_GUIDES: Record<string, ServiceProblemGuide> = {
   },
   "high-pressure-jetting": {
     intro:
-      "通完渠冇幾耐又塞，想知道係咪要高壓洗渠？先了解上次處理位置、管段積聚及設備入口。高壓清洗與局部疏通用途不同，唔係水壓越大就越有效。",
+      "主渠反覆積油、雨水渠積沙，可以考慮用高壓水槍清洗。喉管老化或懷疑破裂，要先檢查。",
     firstHeading: "考慮高壓洗渠，先準備甚麼？",
     firstSteps: [
       "正在倒灌先停用受影響設備，不要自行向渠內加壓。",
@@ -107,7 +107,7 @@ export const SERVICE_PROBLEM_GUIDES: Record<string, ServiceProblemGuide> = {
       "工具運送有沒有窄巷、樓梯、貨梯或門禁限制？",
     ],
     helpHeading: "通渠熊點評估是否適合高壓清洗？",
-    help: "先核對管道物料、入口、管段及排污條件，再確認是否適合清理積聚物。若懷疑破損或接駁問題，可能先需其他檢查；不能靠提高水壓代替判斷。確認範圍及報價後才安排工序。",
+    help: "師傅先檢查喉管物料、接駁同出水口，再確認由邊個入口清洗、清到邊度，以及點樣收集沖出嚟嘅污物。",
     message:
       "您好，我想查詢高壓洗渠。地區及場所：＿＿；受影響設備：＿＿；上次通渠方法及時間：＿＿；可用入口及停用時段：＿＿。我會提供相片，請評估合適方法及報價。",
   },

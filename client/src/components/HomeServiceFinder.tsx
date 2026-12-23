@@ -56,11 +56,12 @@ export default function HomeServiceFinder() {
                 <h2 id="home-services-heading">香港通渠服務</h2>
               </div>
               <Link href="/drain-diagnosis">
-                未確定？先做問題判斷 <ArrowRight aria-hidden="true" />
+                唔知點揀？按症狀查詢 <ArrowRight aria-hidden="true" />
               </Link>
             </div>
             <p className="section-heading-description">
-              通渠熊承接香港住宅、食肆及物業渠務。坐廁、鋅盤、浴室淤塞及主渠倒灌，按現場情況安排處理。
+              揀場所同服務，再用 WhatsApp
+              傳相查詢。唔肯定塞喺邊，可以揀「未確定，先查詢」。
             </p>
           </div>
           <div className="home-service-finder__panel">
@@ -156,7 +157,7 @@ export default function HomeServiceFinder() {
                 >
                   <div className="home-finder-content__intro">
                     <Link href={`/customers/${customer.slug}`}>
-                      查看查詢資料 <ArrowRight aria-hidden="true" />
+                      查詢前要準備咩？ <ArrowRight aria-hidden="true" />
                     </Link>
                   </div>
                   <nav
@@ -203,7 +204,7 @@ export default function HomeServiceFinder() {
         >
           <ShieldCheck aria-hidden="true" />
           <Link id="home-safety-heading" href="/services/sewage-backflow">
-            污水倒灌？先停用水源 <ArrowRight aria-hidden="true" />
+            污水倒灌？先停用相關設備 <ArrowRight aria-hidden="true" />
           </Link>
         </aside>
       </div>
