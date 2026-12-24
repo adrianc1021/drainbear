@@ -383,7 +383,7 @@ function getSitemapEntries(
     "bathroom-drain-unblocking": "2026-11-20",
     "kitchen-sink-unblocking": "2026-11-20",
     "sewage-backflow": "2026-12-23",
-    "high-pressure-jetting": "2026-12-23",
+    "high-pressure-jetting": "2026-12-24",
   };
   const entries: SitemapEntry[] = [
     ...RESOURCE_ROUTES.map(route => ({
