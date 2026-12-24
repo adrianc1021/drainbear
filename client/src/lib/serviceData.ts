@@ -3,6 +3,7 @@ import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 export interface ServiceFaq {
   question: string;
   answer: string;
+  relatedLink?: { href: string; label: string };
 }
 
 export interface ServicePageData {
@@ -654,8 +655,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         question: "高壓通渠收費點計？報價應包括甚麼？",
-        answer:
-          "高壓通渠按清洗管段、長度、入口及供水排污條件報價。HK$300 是通渠服務起步價，高壓洗渠工程總額須按現場工序確認。格價時請對方列明清洗起點和終點、清出物處理、完工試水，以及 CCTV 照渠如有需要會否另計。",
+        answer: `高壓通渠按清洗長度、入口、供水同排污條件報價。通渠服務 ${STARTING_PRICE_LABEL}，高壓清洗總額要到場確認。例如報價只包兩個沙井之間嗰段渠，要再洗下一段，就先確認追加費用同新總額。格價時亦要問清楚包唔包清走泥沙同完工試水，CCTV 照渠會唔會另計。`,
+        relatedLink: {
+          href: "/guide#quote-confirm-heading",
+          label: "睇上門、加項同完工收費核對清單",
+        },
       },
       {
         question: "高壓通渠是否一定可以根治反覆塞渠？",

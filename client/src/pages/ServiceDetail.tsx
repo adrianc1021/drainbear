@@ -323,6 +323,18 @@ export default function ServiceDetail() {
                 title={faq.question}
               >
                 <p>{faq.answer}</p>
+                {faq.relatedLink && (
+                  <a
+                    href={faq.relatedLink.href}
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4"
+                  >
+                    {faq.relatedLink.label}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
               </AnimatedDisclosure>
             ))}
           </div>
