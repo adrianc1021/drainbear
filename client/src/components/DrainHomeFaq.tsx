@@ -12,7 +12,7 @@ const FAQ_ITEMS = [
   {
     question: "搵通渠公司報價，要提供甚麼資料？",
     answer:
-      "提供服務地點、受影響的去水位置、出現多久，以及相片或短片即可。若是倒灌或多個位置同時異常，也請一併說明。",
+      "講低地區、邊度塞、幾時開始，同埋其他去水位有冇受影響。例如：「你好，觀塘住宅，廚房鋅盤去水慢咗三日，地渠正常。上門檢查幾錢？報價包唔包拆洗隔氣、重新接駁同試水？」如有倒灌，先停用受影響嘅設備，傳已有相片或短片，唔好再放水拍片。",
   },
   {
     question: "睇通渠公司推介時，應該比較甚麼？",
@@ -105,6 +105,13 @@ export default function DrainHomeFaq() {
                     <Link href="/customers/restaurants">
                       食肆通渠：查看進場及查詢準備
                     </Link>
+                  </nav>
+                ) : null}
+                {item === FAQ_ITEMS[1] ? (
+                  <nav className="home-faq-links" aria-label="通渠報價準備">
+                    <a href="/guide#quote-confirm-heading">
+                      睇上門前嘅通渠收費核對清單
+                    </a>
                   </nav>
                 ) : null}
                 {item === FAQ_ITEMS[2] ? (
