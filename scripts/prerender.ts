@@ -400,7 +400,7 @@ function getSitemapEntries(
     })),
     {
       route: "/",
-      lastmod: "2026-12-23",
+      lastmod: "2026-12-26",
       changefreq: "weekly",
       priority: "1.0",
     },
