@@ -27,12 +27,7 @@ const routes = [
     "先看症狀，再決定下一步",
     "通渠服務",
   ],
-  [
-    "/guide",
-    "通渠價錢 HK$300 起",
-    "通渠收費 HK$300 起",
-    "查詢指南",
-  ],
+  ["/guide", "通渠價錢 HK$300 起", "通渠收費 HK$300 起", "查詢指南"],
   ["/areas", "服務地區覆蓋", "港九新界及離島通渠服務", "服務地區"],
   ["/areas/kwun-tong", "觀塘通渠", "觀塘通渠", "服務地區"],
   ["/areas/tai-po", "大埔通渠", "大埔通渠服務", "服務地區"],
@@ -127,6 +122,24 @@ try {
       throw new Error(
         `${path} active nav mismatch: ${metadata.active.join(", ")}`
       );
+    if (path === "/guide") {
+      for (const id of ["quote-inclusions", "quote-extra-work"]) {
+        const link = page.locator(`a[href="#${id}"]`);
+        const answer = page.locator(`#${id}[open] > p`);
+        await link.click();
+        await page.waitForURL(`${BASE_URL}/guide#${id}`);
+        await answer.waitFor({ state: "visible" });
+        // Clicking the same link after closing the answer fires no hashchange.
+        await page.locator(`#${id} summary`).click();
+        await answer.waitFor({ state: "hidden" });
+        await link.click();
+        await answer.waitFor({ state: "visible" });
+      }
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page
+        .locator("#quote-extra-work[open] > p")
+        .waitFor({ state: "visible" });
+    }
     await context.close();
     console.log(`PASS: ${path} metadata and navigation consistency`);
   }

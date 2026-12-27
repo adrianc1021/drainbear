@@ -1,6 +1,6 @@
 import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 
-export const QUOTATION_GUIDE_UPDATED = "2026-12-23";
+export const QUOTATION_GUIDE_UPDATED = "2026-12-27";
 export const QUOTATION_GUIDE_TITLE =
   "通渠價錢 HK$300 起｜上門檢查、拆裝及試水收費｜通渠熊";
 export const QUOTATION_GUIDE_DESCRIPTION = `香港通渠收費 ${STARTING_PRICE_LABEL}。按坐廁、鋅盤、主渠及高壓清洗比較報價，了解檢查後唔做、未能疏通或中途要加做工序點計。`;
