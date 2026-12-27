@@ -12,6 +12,7 @@ import InquiryContactPanel from "@/components/InquiryContactPanel";
 import CustomerPaths from "@/components/CustomerPaths";
 import SEO from "@/components/SEO";
 import { BUSINESS_ID, SITE_URL } from "@/config/site";
+import { useEffect } from "react";
 import { Link } from "wouter";
 
 const CRUMBS = [
@@ -19,7 +20,21 @@ const CRUMBS = [
   { name: "通渠查詢與報價指南", path: "/guide" },
 ];
 
+function openQuoteAnswer(hash: string) {
+  const id = hash.slice(1);
+  if (!ANSWERS.some(item => item.id === id)) return;
+  const answer = document.getElementById(id);
+  if (answer instanceof HTMLDetailsElement) answer.open = true;
+}
+
 export default function Guide() {
+  useEffect(() => {
+    const revealAnswer = () => openQuoteAnswer(window.location.hash);
+    revealAnswer();
+    window.addEventListener("hashchange", revealAnswer);
+    return () => window.removeEventListener("hashchange", revealAnswer);
+  }, []);
+
   return (
     <div className="guide-page">
       <SEO
@@ -111,12 +126,28 @@ export default function Guide() {
           <h2 id="quote-confirm-heading">上門、動工同完工時要問咩？</h2>
           <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-navy/75">
             <li>
-              預約上門：問清上門檢查費，分開確認檢查後唔動工同動工後未能疏通點計。
+              預約上門：問清上門檢查費，再分開確認以下兩種情況。
+              <a
+                href="#quote-inclusions"
+                onClick={event => openQuoteAnswer(event.currentTarget.hash)}
+                className="flex min-h-11 w-fit items-center font-bold text-wagreen-dark underline underline-offset-4"
+              >
+                檢查後唔做，或者通唔到，點收費？
+              </a>
             </li>
             <li>
               動工之前：處理位置、方法、拆裝、設備與試水是否包含在總額內。
             </li>
-            <li>需要追加：新增哪段管道或工序、加幾多費用，確認後才繼續。</li>
+            <li>
+              需要追加：請師傅寫明要加做邊段喉、加幾多錢同新總額，確認後先繼續。
+              <a
+                href="#quote-extra-work"
+                onClick={event => openQuoteAnswer(event.currentTarget.hash)}
+                className="flex min-h-11 w-fit items-center font-bold text-wagreen-dark underline underline-offset-4"
+              >
+                中途要加價，唔加做又點計？
+              </a>
+            </li>
             <li>
               完成之後：今次完成哪些位置、試水結果，以及仍需檢查或跟進的範圍。
             </li>
