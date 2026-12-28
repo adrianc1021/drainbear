@@ -783,15 +783,27 @@ export const DISTRICT_SEARCH_CONTENT = {
       "天水圍屋苑坐廁塞、洗手盆去水慢，或元朗村屋沙井倒灌？通渠熊 HK$300 起，傳屋苑或村名、現場相片，查詢報價及上門安排。",
     metaDescription:
       "天水圍屋苑坐廁塞、洗手盆去水慢，或元朗村屋沙井倒灌？通渠熊 HK$300 起，傳屋苑或村名、現場相片，查詢報價及上門安排。",
-    articleTitle: "元朗村屋倒灌，先分清沙井、化糞池與接駁",
+    articleTitle: "天水圍屋苑塞渠，先搵管理處定通渠公司？",
     intro: [
-      "錦田、八鄉及十八鄉村屋出現屋外積水，不能單憑「村屋」便認定化糞池滿了。現有排水設施、管段接駁及堵塞位置，需要按該處實際資料了解。",
-      "查詢元朗通渠時，可從安全位置拍攝積水範圍、可見渠蓋及屋內受影響設備。不要為了量度深度或尋找原因自行開井、落井。",
+      "如果走廊有污水湧出，或者同座幾戶同時倒灌，先停用受影響嘅去水位，通知管理處安排檢查共用渠。若只有自己單位嘅洗手盆去水慢，其他去水位正常，可以直接向通渠公司問價。",
+      "元朗村屋如有屋外積水，請喺安全位置拍低積水範圍同附近渠蓋。唔好自行開井或落井。",
     ],
     localSections: [
       {
+        id: "yuen-long-quote-preparation",
+        title: "天水圍住宅通渠，點樣講清楚邊度塞？",
+        paragraphs: [
+          "洗手盆去水慢，可以影低盆口同櫃底喉管接駁位。如果沖廁時浴室地台去水口冒水，先停用坐廁，唔好再沖水測試。",
+          "報修時可以咁講：「我住天水圍＿＿苑＿＿座，沖廁時浴室地台去水口冒水，已經停用坐廁。其他住戶有冇同樣情況，暫時未清楚。」",
+        ],
+        link: {
+          href: "/services/bathroom-drain-unblocking",
+          label: "洗手盆及浴室通渠服務",
+        },
+      },
+      {
         id: "yuen-long-system-record",
-        title: "沙井與化糞池，名稱及工作範圍要分開",
+        title: "元朗村屋：沙井疏通同化糞池抽清有咩分別？",
         paragraphs: [
           "若業主有圖則、過往清理單或設施名稱，查詢時可一併提供。沙井疏通、管段清洗及化糞池抽清涉及不同位置，報價應對應實際工作。",
           "不清楚設施類型可以直接說明未知。師傅需先了解系統及可用入口，再評估是否需要清洗、檢測或其他設備。",
@@ -818,23 +830,10 @@ export const DISTRICT_SEARCH_CONTENT = {
         title: "雨天才積水，記錄天氣與用水的關係",
         paragraphs: [
           "只在落雨時屋外積水，跟晴天沖廁也倒灌，是不同的現象。記下開始時間、雨勢及哪些設備受影響，有助安排檢查範圍，但不能由天氣直接判定管道責任。",
-          "天水圍或元朗市中心屋苑如涉及公共位置，同樣先通知管理處；不要把屋苑支渠問題套用村屋沙井的處理方法。",
         ],
         link: {
           href: "/services/sewage-backflow",
           label: "倒灌時的檢查與處理",
-        },
-      },
-      {
-        id: "yuen-long-quote-preparation",
-        title: "天水圍通渠：單位內積水，先交代哪個去水位",
-        paragraphs: [
-          "天水圍住宅查詢時，提供屋苑、座數及洗手盆、坐廁或浴室哪處受影響。若只得洗手盆去水慢，拍盆口及櫃底接駁；若沖廁令地台冒水，先停用並交代兩個位置。",
-          "涉及走廊或多戶共用位置，請管理處協調入口。屋苑排水與元朗村屋沙井的檢查範圍不同，報價要按實際位置及工序確認。",
-        ],
-        link: {
-          href: "/services/bathroom-drain-unblocking",
-          label: "洗手盆及浴室通渠服務",
         },
       },
     ],
@@ -867,7 +866,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       },
       {
         q: "天水圍通渠要提供甚麼，先可以問價？",
-        a: "提供屋苑、座數、受影響去水位及相片；說明是慢退水、完全塞還是倒灌。全線 HK$300 起，實際總額按入口、堵塞範圍及拆裝需要確認，上門時段另行安排。",
+        a: "提供屋苑、座數、受影響位置同相片，講明係去水慢、完全塞定倒灌。通渠熊收費 HK$300 起。預約前問清楚上門檢查費、拆裝費同試水費包唔包喺報價內，再確認總額同上門時間。",
       },
     ],
     serviceSlugs: [
@@ -877,6 +876,10 @@ export const DISTRICT_SEARCH_CONTENT = {
       "cctv-drain-inspection",
     ],
     relatedReading: [
+      {
+        href: "/guide#quote-inclusions",
+        label: "檢查後唔做，或者通唔到，點收費？",
+      },
       {
         href: "/blog/village-house-manhole-rainy-season",
         label: "雨季前村屋沙井檢查",
@@ -1902,6 +1905,7 @@ export const DISTRICT_SEARCH_CONTENT = {
 
 /** Only individually revised pages receive the current editorial date. */
 export function districtContentDate(slug: string) {
+  if (slug === "yuen-long") return "2026-12-28";
   if (slug === "sha-tin") return "2026-12-13";
   if (slug === "tsuen-wan") return "2026-12-11";
   if (["north-point", "causeway-bay", "central-western"].includes(slug))
