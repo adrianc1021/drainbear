@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   {
     question: "塞渠一定要用高壓洗渠，或者先做 CCTV 照渠嗎？",
     answer:
-      "不一定。局部淤塞、較長管段積聚及原因未明的反覆倒灌，所需方法可以不同。團隊會按喉管狀況、入口與問題範圍評估；CCTV 是影像檢查，不能代替疏通，高壓洗渠也不是每個位置都適用。",
+      "唔一定。只係廚房鋅盤去水慢，可以先檢查隔氣同支喉。主渠反覆積油，師傅確認喉管狀況同排污出口合適，先考慮高壓清洗。懷疑喉管破裂或接駁移位，可以用 CCTV 睇清楚管內情況。照渠只係檢查，唔會清走堵塞物。",
   },
   {
     question: "已經用過通渠水，仲可唔可以搵師傅？",
@@ -100,6 +100,13 @@ export default function DrainHomeFaq() {
                   <ChevronDown aria-hidden="true" />
                 </summary>
                 <p>{item.answer}</p>
+                {item === FAQ_ITEMS[5] ? (
+                  <nav className="home-faq-links" aria-label="高壓通渠報價">
+                    <a href="/services/high-pressure-jetting#service-answer-4">
+                      高壓通渠點收費？照渠會唔會另計？
+                    </a>
+                  </nav>
+                ) : null}
                 {item === FAQ_ITEMS[8] ? (
                   <nav className="home-faq-links" aria-label="食肆通渠安排">
                     <Link href="/customers/restaurants">

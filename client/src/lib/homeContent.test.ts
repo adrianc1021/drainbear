@@ -50,6 +50,22 @@ describe("homepage contact and discovery", () => {
     expect(html).not.toContain('data-pr20-section="photo-quote"');
   });
 
+  it("links the homepage jetting answer to the service pricing FAQ", () => {
+    const jetting = SERVICE_PAGES.find(
+      s => s.slug === "high-pressure-jetting"
+    )!;
+    const priceIndex = jetting.faqs.findIndex(faq =>
+      faq.question.includes("收費")
+    );
+    expect(priceIndex).toBeGreaterThanOrEqual(0);
+    const answer = renderHome()
+      .split("</details>")
+      .find(section => section.includes("塞渠一定要用高壓洗渠"));
+    expect(answer).toContain(
+      `href="/services/${jetting.slug}#service-answer-${priceIndex + 1}"`
+    );
+  });
+
   it("keeps accurate image alt text and FAQ answers without visible illustration badges", () => {
     const html = renderHome();
     expect(html).not.toContain("服務示意圖，非客戶工程紀錄。");
