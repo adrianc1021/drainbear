@@ -33,7 +33,7 @@ export const SERVICE_PROBLEM_GUIDES: Record<string, ServiceProblemGuide> = {
   },
   "kitchen-sink-unblocking": {
     intro:
-      "鋅盤積水、洗碗時去水慢，甚至另一邊盆返水？問題可能在隔氣或下游支渠。先停用積水位置，拍盆面及櫃底接駁，讓師傅了解入口與拆裝需要。",
+      "鋅盤積水先停用，影低盆面同櫃底接駁。雙盆互相返水，可能涉及相連支喉。冇用水都繼續倒灌，就要通知管理處檢查共用渠。",
     firstHeading: "鋅盤塞咗，先停低邊幾樣？",
     firstSteps: [
       "暫停放水及相連洗碗機排水，避免污水湧出盆面。",
@@ -53,7 +53,7 @@ export const SERVICE_PROBLEM_GUIDES: Record<string, ServiceProblemGuide> = {
   },
   "bathroom-drain-unblocking": {
     intro:
-      "沖涼時地台積水、洗手盆去水慢，或者洗衣機一排水就倒灌？先分清只有一個渠口慢，還是幾個去水位互相影響，再安排合適的支渠檢查。",
+      "浴缸去水慢，先關水，睇吓塞頭有冇打開。沖涼時地台積水，或者洗手盆放水令地渠倒灌，就停用相關設備，記低邊度先冒水。",
     firstHeading: "浴室積水，先點處理？",
     firstSteps: [
       "暫停淋浴及引起倒灌的洗衣機，避免再增加水量。",

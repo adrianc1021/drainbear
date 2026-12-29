@@ -13,11 +13,23 @@ const routes = [
     "沖廁後水位升高，應該再沖一次嗎？",
     null,
   ],
-  ["/", "香港通渠公司｜住宅、食肆及物業通渠", "香港通渠，先搵通渠熊。", null],
+  ["/", "香港通渠公司｜HK$300 起・24 小時查詢", "香港通渠，先搵通渠熊。", null],
   [
     "/services",
-    "香港通渠服務｜洗手盆通渠、通廁所、高壓通渠",
+    "香港通渠服務｜按淤塞位置揀處理方法",
     "通渠服務，按問題選擇",
+    "通渠服務",
+  ],
+  [
+    "/services/bathroom-drain-unblocking",
+    "浴室及洗手盆通渠｜浴缸去水慢",
+    "浴室通渠",
+    "通渠服務",
+  ],
+  [
+    "/services/kitchen-sink-unblocking",
+    "廚房通渠｜鋅盤塞",
+    "廚房鋅盤通渠",
     "通渠服務",
   ],
   ["/services/toilet-unblocking", "坐廁通渠", "坐廁及馬桶通渠", "通渠服務"],
@@ -122,6 +134,22 @@ try {
       throw new Error(
         `${path} active nav mismatch: ${metadata.active.join(", ")}`
       );
+    if (path.startsWith("/services/")) {
+      const shortcuts = page.locator(".service-situation-chips a");
+      if (!(await shortcuts.count()))
+        throw new Error(`${path} missing FAQ shortcuts`);
+      for (const link of await shortcuts.all()) {
+        const hash = await link.getAttribute("href");
+        const answer = page.locator(`${hash}[open] p`);
+        await link.click();
+        await page.waitForURL(BASE_URL + path + hash);
+        await answer.waitFor({ state: "visible", timeout: 5000 });
+        await page.locator(`${hash} summary`).click();
+        await answer.waitFor({ state: "hidden", timeout: 5000 });
+        await link.press("Enter");
+        await answer.waitFor({ state: "visible", timeout: 5000 });
+      }
+    }
     if (path === "/guide") {
       for (const id of ["quote-inclusions", "quote-extra-work"]) {
         const link = page.locator(`a[href="#${id}"]`);

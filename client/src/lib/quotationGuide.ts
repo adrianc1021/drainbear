@@ -1,6 +1,6 @@
 import { STARTING_PRICE_LABEL } from "../../../shared/pricing";
 
-export const QUOTATION_GUIDE_UPDATED = "2026-12-27";
+export const QUOTATION_GUIDE_UPDATED = "2026-12-29";
 export const QUOTATION_GUIDE_TITLE =
   "通渠價錢 HK$300 起｜上門檢查、拆裝及試水收費｜通渠熊";
 export const QUOTATION_GUIDE_DESCRIPTION = `香港通渠收費 ${STARTING_PRICE_LABEL}。按坐廁、鋅盤、主渠及高壓清洗比較報價，了解檢查後唔做、未能疏通或中途要加做工序點計。`;
@@ -51,11 +51,18 @@ export const QUOTATION_ANSWERS = [
 
 export const QUOTATION_SCOPES = [
   {
-    title: "坐廁、鋅盤及浴室疏通",
+    title: "坐廁塞咗，拆完裝返點計？",
     detail:
-      "說明受影響設備及其他去水位是否正常，確認處理哪個位置、可用入口、是否拆裝及完工試水範圍。",
-    href: "/services",
-    label: "按淤塞位置查看服務",
+      "先問可唔可以由現有入口疏通。如果要拆坐廁，確認報價包唔包重新安裝、密封同沖水試漏。",
+    href: "/services/toilet-unblocking#service-answer-7",
+    label: "核對拆坐廁嘅報價項目",
+  },
+  {
+    title: "鋅盤同洗手盆，拆隔氣包唔包通埋入牆喉？",
+    detail:
+      "問清楚師傅會由邊度通到邊度。如果拆洗隔氣之後仍然去水慢，先確認深入支喉嘅費用，同埋復位後會試邊個接駁位。",
+    href: "/services/bathroom-drain-unblocking#service-answer-8",
+    label: "睇洗手盆疏通同拆隔氣點報價",
   },
   {
     title: "主渠及高壓通渠報價",
@@ -68,7 +75,7 @@ export const QUOTATION_SCOPES = [
     title: "CCTV 照渠檢查",
     detail:
       "確認可進入的檢查口、檢查管段、是否需先疏通，以及影片、截圖或書面報告的交付安排。檢查與疏通分開確認。",
-    href: "/services/cctv-drain-inspection",
+    href: "/services/cctv-drain-inspection#service-answer-4",
     label: "了解照渠與影像交付",
   },
 ];

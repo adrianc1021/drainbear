@@ -2,6 +2,26 @@ import { Link } from "wouter";
 
 /** Contextual preparation links, not claims of projects completed in these areas. */
 const READING: Record<string, { href: string; label: string }[]> = {
+  "kitchen-sink-unblocking": [
+    {
+      href: "/areas/tai-po#tai-po-home-kitchen",
+      label: "太和住宅鋅盤積水，清咗隔網仲塞點算？",
+    },
+    {
+      href: "/areas/sha-tin#sha-tin-quote-preparation",
+      label: "火炭工廈洗滌位淤塞，點安排停用設備同貨梯？",
+    },
+  ],
+  "sewage-backflow": [
+    {
+      href: "/areas/southern#southern-aberdeen-home",
+      label: "香港仔同鴨脷洲住宅沖廁後地渠冒水，報修要講咩？",
+    },
+    {
+      href: "/areas/sha-tin#sha-tin-bathroom-sequence",
+      label: "大圍屋苑洗衣機排水時倒灌，幾時通知管理處？",
+    },
+  ],
   "toilet-unblocking": [
     {
       href: "/areas/north-point#north-point-toilet-water",

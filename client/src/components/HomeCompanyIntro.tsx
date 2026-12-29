@@ -15,7 +15,7 @@ const problems = [
     slug: "kitchen-sink-unblocking",
   },
   {
-    label: "洗手盆去水慢，浴室地渠積水",
+    label: "洗手盆或浴缸去水慢，地台積水",
     service: "浴室通渠",
     slug: "bathroom-drain-unblocking",
   },
@@ -41,7 +41,7 @@ export default function HomeCompanyIntro() {
           <div>
             <h2 id="home-company-heading">邊個位置塞咗？</h2>
             <p className="home-company-intro__lead" id="company-home-services">
-              只係一個去水位慢，定幾處一齊塞？如果有污水湧出，先停用受影響嘅設備，唔好再放水測試。
+              通渠熊處理住宅、食肆同大廈渠務。先睇邊個去水位受影響。有污水湧出就停用相關設備，唔好再放水測試。
             </p>
             <nav
               aria-label="按淤塞位置查看通渠服務"
@@ -86,10 +86,10 @@ export default function HomeCompanyIntro() {
             <h3>揀通渠公司，上門前點樣格價？</h3>
             <p>
               {STARTING_PRICE_LINE}
-              。確認總額前，問清楚包唔包上門檢查、拆裝同試水。
+              。例如鋅盤塞，先問報價包拆洗隔氣，定連入牆支喉都包，再核對試水同總額。
             </p>
             <Link href="/blog/choosing-professional-drain-company">
-              揀通渠公司：報價同施工紀錄點比較
+              點比較兩間公司嘅報價同施工紀錄
             </Link>
           </section>
           <section id="company-home-coverage">
@@ -104,6 +104,7 @@ export default function HomeCompanyIntro() {
           className="home-company-intro__sources"
           aria-label="公司資料及完工紀錄"
         >
+          <Link href="/guide">通渠價錢同上門收費</Link>
           <Link href="/about#company-facts">公司背景與聯絡資料</Link>
           <Link href="/cases/home-basin-grease-buildup-cleaning">
             洗手盆拆喉清理與試水紀錄
