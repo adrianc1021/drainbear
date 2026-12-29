@@ -379,12 +379,8 @@ function getSitemapEntries(
   blogEntries: PublishedBlogEntry[],
   caseEntries: PublishedCaseEntry[]
 ): SitemapEntry[] {
-  const serviceRevisions: Record<string, string> = {
-    "bathroom-drain-unblocking": "2026-11-20",
-    "kitchen-sink-unblocking": "2026-11-20",
-    "sewage-backflow": "2026-12-23",
-    "high-pressure-jetting": "2026-12-24",
-  };
+  // All eight service pages now include direct links to their own FAQ answers.
+  const serviceAnswersUpdated = "2026-12-29";
   const entries: SitemapEntry[] = [
     ...RESOURCE_ROUTES.map(route => ({
       route,
@@ -406,7 +402,7 @@ function getSitemapEntries(
     },
     {
       route: "/services",
-      lastmod: "2026-10-24",
+      lastmod: "2026-12-29",
       changefreq: "monthly",
       priority: "0.9",
     },
@@ -415,7 +411,7 @@ function getSitemapEntries(
     ...SERVICE_SLUGS.map(slug => ({
       route: `/services/${slug}`,
       lastmod: latestEditorialDate(
-        serviceRevisions[slug],
+        serviceAnswersUpdated,
         COMPANY_GUIDE_LINKS_UPDATED
       ),
       changefreq: "monthly" as const,

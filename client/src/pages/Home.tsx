@@ -25,9 +25,8 @@ import {
   STARTING_PRICE_LABEL,
 } from "../../../shared/pricing";
 
-const HOME_TITLE = "香港通渠公司｜住宅、食肆及物業通渠｜通渠熊";
-const HOME_DESCRIPTION =
-  "通渠熊為香港住宅、食肆同大廈疏通坐廁、鋅盤、地渠同主渠。HK$300 起，到場確認工序同總額先動工。電話及 WhatsApp 24 小時接受查詢。";
+const HOME_TITLE = `香港通渠公司｜${STARTING_PRICE_LABEL}・24 小時查詢｜通渠熊`;
+const HOME_DESCRIPTION = `通渠熊提供住宅、食肆同大廈通渠服務，${STARTING_PRICE_LABEL}。坐廁塞、鋅盤積水或地渠倒灌，可傳相查詢。師傅到場講清工序同總額，確認後先動工。`;
 
 const HOME_FAQ_JSONLD = {
   "@context": "https://schema.org",

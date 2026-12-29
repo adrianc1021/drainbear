@@ -292,6 +292,17 @@ export default function HomeServiceGuide() {
                 港島、九龍、新界同離島都可以查詢。上門時間要按人手、設備同現場情況確認。
               </p>
 
+              <nav className="related-inline" aria-label="按現場情況睇地區指引">
+                <Link href="/areas/sha-tin#sha-tin-bathroom-sequence">
+                  沙田屋苑洗衣機排水
+                </Link>
+                <Link href="/areas/tai-po#tai-po-home-kitchen">
+                  大埔住宅鋅盤積水
+                </Link>
+                <Link href="/areas/southern#southern-aberdeen-home">
+                  香港仔住宅倒灌
+                </Link>
+              </nav>
               <AnimatedDisclosure
                 id="home-guide-chapter-6"
                 title="查看服務地區與施工紀錄"
@@ -302,8 +313,7 @@ export default function HomeServiceGuide() {
                 </p>
                 <p>
                   查看
-                  <Link href="/areas/kwun-tong">觀塘住宅與工廈通渠</Link>、
-                  <Link href="/areas/sha-tin">沙田屋苑與村屋去水問題</Link>及
+                  <Link href="/areas/kwun-tong">觀塘住宅與工廈通渠</Link>及
                   <Link href="/areas/causeway-bay">銅鑼灣與大坑通渠安排</Link>
                   ，或到<Link href="/areas">服務地區目錄</Link>搵其他地點。
                 </p>

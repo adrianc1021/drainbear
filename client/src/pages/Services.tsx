@@ -44,8 +44,8 @@ export default function Services() {
       <SEO
         image={BRAND_SOCIAL_IMAGE}
         imageAlt={BRAND_SOCIAL_ALT}
-        title="香港通渠服務｜洗手盆通渠、通廁所、高壓通渠｜通渠熊"
-        description="通渠熊提供香港洗手盆通渠、通廁所、廚房鋅盤、高壓通渠及主渠檢查等服務，通渠 HK$300 起。按堵塞位置與工具確認工序、報價及上門安排。"
+        title="香港通渠服務｜按淤塞位置揀處理方法｜通渠熊"
+        description="坐廁塞、鋅盤積水、浴缸去水慢，定係幾個去水位一齊倒灌？比較八項通渠服務、檢查範圍同報價項目，了解幾時需要高壓洗渠或 CCTV 照渠。"
         path="/services"
         breadcrumbs={CRUMBS}
         jsonLd={SERVICES_JSONLD}
@@ -56,7 +56,7 @@ export default function Services() {
           priceLabel={STARTING_PRICE_LINE}
           kicker="住宅 · 食肆 · 物業渠務"
           title="通渠服務，按問題選擇"
-          description="坐廁塞、鋅盤去水慢、浴室積水？即刻搵通渠熊，傳相查詢報價。"
+          description="只得一個位置去水慢，就按設備揀服務。幾處一齊冒污水，先停用相關設備，睇倒灌處理指引。"
           contactLocation="services_hero"
         />
       </div>
@@ -65,7 +65,7 @@ export default function Services() {
           <div className="section-heading">
             <div>
               <p className="brand-eyebrow">八項服務</p>
-              <h2 id="services-heading">找到相應的處理方法</h2>
+              <h2 id="services-heading">邊個位置需要處理？</h2>
             </div>
             <Link href="/drain-diagnosis">
               未確定問題在哪裏？
@@ -81,28 +81,29 @@ export default function Services() {
       >
         <div className="container service-reading">
           <h2 id="service-search-paths-heading">
-            洗手盆通渠、通廁所、高壓通渠點揀？
+            唔肯定塞喺邊，應該查邊段喉？
           </h2>
           <p>
-            通渠唔只係選擇一部機。先了解受影響位置、堵塞範圍及可用入口，再決定適合疏通、清洗，還是先做影像檢查。
+            記低邊度先積水、當時用緊咩設備，同埋停用後仲有冇水湧出。唔使再放水重演。
           </p>
           <div className="service-search-paths__rows">
             <div>
               <h3>坐廁、鋅盤或浴室塞咗</h3>
               <p>
-                先停用持續倒灌的設備，記下哪些去水位受影響。局部淤塞與共用支渠問題的處理範圍不同。
+                例如洗手盆去水慢，其他位置正常，可以先檢查塞頭同隔氣。如果洗手盆一放水，地渠就冒水，要一併檢查相連支喉。
               </p>
               <nav aria-label="家居通渠選擇">
                 <Link href="/services/toilet-unblocking">通廁所／坐廁通渠</Link>
                 <Link href="/services/kitchen-sink-unblocking">鋅盤通渠</Link>
-                <Link href="/services/bathroom-drain-unblocking">洗手盆通渠／浴室通渠</Link>
+                <Link href="/services/bathroom-drain-unblocking">
+                  洗手盆通渠／浴室通渠
+                </Link>
               </nav>
             </div>
             <div>
               <h3>通完又塞，或者多處倒灌</h3>
               <p>
-                先看管段與入口，再評估是否需要 CCTV
-                照渠或高壓洗渠；影像檢查與疏通各有用途。
+                停用後仍然倒灌或多戶受影響，先通知管理處。反覆積油可評估高壓清洗，懷疑喉管破損就問師傅可唔可以用鏡頭檢查。
               </p>
               <nav aria-label="反覆淤塞檢查">
                 <Link href="/blog/high-pressure-drain-cleaning-vs-spring-machine">
@@ -122,13 +123,16 @@ export default function Services() {
                 。傳送地區、受影響位置及相片，了解初步安排；到場確認方法與收費後才動工。
               </p>
               <nav aria-label="通渠報價準備">
+                <Link href="/guide">核對檢查、拆裝同試水收費</Link>
                 <Link href="/blog/hong-kong-drain-cleaning-price-guide">
-                  通渠收費指南
+                  比較不同工程嘅報價例子
                 </Link>
                 <Link href="/service-process">上門處理流程</Link>
                 <Link href="/areas">查看服務地區</Link>
                 <Link href="/cases">查看施工紀錄</Link>
-                <Link href="/blog/choosing-professional-drain-company">通渠公司推薦與比較指南</Link>
+                <Link href="/blog/choosing-professional-drain-company">
+                  通渠公司推薦與比較指南
+                </Link>
               </nav>
             </div>
           </div>

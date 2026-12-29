@@ -25,7 +25,7 @@ import { trackNavClick } from "@/lib/analytics";
 import { BRAND_SOCIAL_IMAGE, BRAND_SOCIAL_ALT } from "@/lib/brandVisuals";
 import { getServicePage } from "@/lib/serviceData";
 import NotFound from "@/pages/NotFound";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowDown } from "lucide-react";
 import { Link, useParams } from "wouter";
 
 const INQUIRY_TYPE_BY_SLUG: Record<string, InquiryServiceType> = {
@@ -146,8 +146,8 @@ export default function ServiceDetail() {
         <div className="container service-reading">
           <div className="section-heading">
             <div>
-              <p className="brand-eyebrow">先睇重點</p>
-              <h2 id="service-answer-summary">係咪你遇到嘅情況？</h2>
+              <p className="brand-eyebrow">{service.shortName}</p>
+              <h2 id="service-answer-summary">按情況搵答案</h2>
             </div>
             <Link href="/drain-diagnosis">
               幫我判斷 <ArrowRight aria-hidden="true" />
@@ -156,12 +156,37 @@ export default function ServiceDetail() {
           <div className="service-intent-overview">
             <ServiceIllustration slug={service.slug} />
             <ul className="service-situation-chips">
-              {service.suitableFor.map(item => (
-                <li key={item}>
-                  <CheckCircle2 aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
+              {service.faqs.map((faq, index) => {
+                if (!faq.shortcut) return null;
+                const id = `service-answer-${index + 1}`;
+                return (
+                  <li key={id}>
+                    <a
+                      href={`#${id}`}
+                      onClick={event => {
+                        // A second visit to a closed answer has no hashchange.
+                        if (
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        )
+                          return;
+                        const answer = document.getElementById(id);
+                        if (answer instanceof HTMLDetailsElement) {
+                          answer.open = true;
+                          answer
+                            .querySelector("summary")
+                            ?.focus({ preventScroll: true });
+                        }
+                      }}
+                    >
+                      {faq.shortcut}
+                      <ArrowDown aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           {intentFocus ? (

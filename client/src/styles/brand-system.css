@@ -1850,15 +1850,25 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.service-situation-chips li {
+.service-situation-chips a {
   display: flex;
+  text-wrap: balance;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  height: 100%;
+  padding: 0.65rem 0.85rem;
+  color: var(--brand-ink);
   border-radius: 12px;
   background: white;
   border: 1px solid var(--brand-line);
   font-weight: 600;
+}
+.service-situation-chips a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-color: currentColor;
 }
 .service-situation-chips svg {
   width: 18px;
@@ -2845,11 +2855,18 @@
     gap: 0.75rem;
   }
   .service-intent-overview .service-situation-chips {
+    order: -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .district-service-links .service-illustration {
     aspect-ratio: 2;
+  }
+}
+@media (max-width: 359px) {
+  .service-intent-overview .service-situation-chips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
