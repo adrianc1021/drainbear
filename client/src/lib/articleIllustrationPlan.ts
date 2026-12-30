@@ -148,8 +148,8 @@ export const ARTICLE_ILLUSTRATIONS: Record<string, Placement[]> = {
     { afterHeading: "第三招：留意「去水慢+臭味」組合訊號", image: "prepare" },
   ],
   "restaurant-grease-trap-guide": [
-    { afterHeading: "幾耐要清一次先夠？", image: "restaurant" },
-    { afterHeading: "慳錢秘訣：定期保養合約", image: "quote" },
+    { afterHeading: "每隔 3 日檢查，係咪每次都要清？", image: "restaurant" },
+    { afterHeading: "清完隔油池仲去水慢，點樣跟進？", image: "quote" },
   ],
   "village-house-manhole-rainy-season": [
     { afterHeading: "檢查二：留意樹根入侵跡象", image: "camera" },

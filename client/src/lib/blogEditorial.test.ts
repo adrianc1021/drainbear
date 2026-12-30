@@ -5,6 +5,7 @@ import {
   getStaticBlogPostBySlug,
   mapStaticBlogPost,
 } from "./blogRepository";
+import { SERVICE_PAGES } from "./serviceData";
 import type { SanityBlogPost } from "./sanity/types";
 
 const original: SanityBlogPost = {
@@ -29,6 +30,26 @@ const original: SanityBlogPost = {
 };
 
 describe("published editorial revision", () => {
+  it("keeps inspection guidance sourced and directs follow-up questions to the right service answers", () => {
+    const guide = getStaticBlogPostBySlug("restaurant-grease-trap-guide")!;
+    const links = guide.sections?.flatMap(section =>
+      section.type === "p" && section.link ? [section.link.href] : []
+    );
+    expect(guide.sections?.[0]).toMatchObject({
+      text: expect.stringContaining("每隔 3 日檢查一次"),
+      link: {
+        href: "https://www.epd.gov.hk/epd/tc_chi/environmentinhk/water/guide_ref/guide_wpc_gt_4.html",
+      },
+    });
+    const service = SERVICE_PAGES.find(p => p.slug === "grease-trap-cleaning")!;
+    for (const topic of ["仍然去水慢", "要提供甚麼資料"]) {
+      const index = service.faqs.findIndex(faq => faq.question.includes(topic));
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(links).toContain(
+        `/services/${service.slug}#service-answer-${index + 1}`
+      );
+    }
+  });
   it("keeps one current price guide across CMS lists, detail mapping and fallback", () => {
     const direct = mapSanityBlogPost(original),
       list = mergeBlogPosts([original]).filter(
