@@ -27,6 +27,7 @@ async function main() {
   );
   const routes = new Set<string>(manifest.routes);
   const titles = new Set<string>();
+  const guide = await fs.readFile("dist/public/guide.html", "utf8");
   for (const route of ANSWER_ROUTES) {
     const html = await fs.readFile(
       path.join("dist/public", `${route.slice(1)}.html`),
@@ -68,9 +69,18 @@ async function main() {
         `${route}: service link`
       );
       assert(html.includes('href="/"'), `${route}: homepage link`);
+      const direct = html.indexOf('id="direct-answer"');
+      const contact = html.indexOf('class="contact-actions', direct);
+      const copy = html.indexOf(answer.answer, direct);
       assert(
-        html.includes('id="direct-answer"'),
-        `${route}: missing direct answer anchor`
+        direct > 0 && copy > direct && copy < contact,
+        `${route}: direct answer must appear before the contact actions`
+      );
+      const scope = `scope-${answer.serviceSlug}`;
+      assert(
+        html.includes(`href="/guide#${scope}"`) &&
+          guide.includes(`id="${scope}"`),
+        `${route}: missing quotation scope or link`
       );
     }
     for (const match of Array.from(

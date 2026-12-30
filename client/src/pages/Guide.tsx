@@ -12,6 +12,7 @@ import InquiryContactPanel from "@/components/InquiryContactPanel";
 import CustomerPaths from "@/components/CustomerPaths";
 import SEO from "@/components/SEO";
 import { BUSINESS_ID, SITE_URL } from "@/config/site";
+import { ArrowRight, ArrowDown } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "wouter";
 
@@ -22,6 +23,10 @@ const CRUMBS = [
 
 function openQuoteAnswer(hash: string) {
   const id = hash.slice(1);
+  if (QUOTATION_SCOPES.some(scope => "scope-" + scope.slug === id)) {
+    document.getElementById(id)?.focus({ preventScroll: true });
+    return;
+  }
   if (!ANSWERS.some(item => item.id === id)) return;
   const answer = document.getElementById(id);
   if (answer instanceof HTMLDetailsElement) answer.open = true;
@@ -59,7 +64,14 @@ export default function Guide() {
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: ANSWERS.map(item => ({
+            mainEntity: [
+              ...QUOTATION_SCOPES.map(scope => ({
+                id: "scope-" + scope.slug,
+                question: scope.title,
+                answer: scope.detail,
+              })),
+              ...ANSWERS,
+            ].map(item => ({
               "@type": "Question",
               url: `${SITE_URL}/guide#${item.id}`,
               name: item.question,
@@ -83,11 +95,19 @@ export default function Guide() {
         />
       </div>
       <section className="brand-section" aria-labelledby="quote-scope-heading">
-        <div className="container brand-narrow">
+        <div className="container quote-comparison">
           <h2 id="quote-scope-heading">點解同樣去水慢，通渠價錢會唔同？</h2>
           <p className="brand-section-description">
             例如鋅盤去水慢，可能只需拆洗盆底隔氣。如果連地渠都冒水，就要檢查共用支喉。兩種情況嘅施工範圍同收費可以唔同。
           </p>
+          <nav className="scope-nav" aria-label="按服務核對報價">
+            {QUOTATION_SCOPES.map(scope => (
+              <a key={scope.slug} href={`#scope-${scope.slug}`}>
+                {scope.name}
+                <ArrowDown aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
           <nav className="related-inline" aria-label="報價指南快速連結">
             <a href="#quote-confirm-heading">上門前要問清嘅收費</a>
             <a href="#quote-faq-heading">起步價、拆裝同追加費用問答</a>
@@ -100,20 +120,20 @@ export default function Guide() {
               比較坐廁、鋅盤同主渠嘅報價例子
             </Link>
           </p>
-          <div className="mt-8 space-y-8">
+          <div className="scope-list">
             {QUOTATION_SCOPES.map(scope => (
-              <div key={scope.title}>
-                <h3 className="text-lg font-bold text-navy">{scope.title}</h3>
-                <p className="mt-3 leading-relaxed text-navy/75">
-                  {scope.detail}
-                </p>
-                <Link
-                  href={scope.href}
-                  className="mt-2 inline-flex min-h-11 items-center font-bold text-wagreen-dark underline underline-offset-4"
-                >
-                  {scope.label}
+              <article
+                key={scope.slug}
+                id={`scope-${scope.slug}`}
+                tabIndex={-1}
+              >
+                <span className="brand-eyebrow">{scope.name}</span>
+                <h3>{scope.title}</h3>
+                <p>{scope.detail}</p>
+                <Link href={scope.href}>
+                  {scope.label} <ArrowRight aria-hidden="true" />
                 </Link>
-              </div>
+              </article>
             ))}
           </div>
         </div>

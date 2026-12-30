@@ -13,6 +13,10 @@ import { SITE_URL } from "@/config/site";
 import { BRAND_SOCIAL_ALT } from "@/lib/brandVisuals";
 import {
   ArrowRight,
+  ReceiptText,
+  MapPin,
+  ScanSearch,
+  Clapperboard,
   CalendarClock,
   ClipboardCheck,
   Droplets,
@@ -39,6 +43,28 @@ const HOME_FAQ_JSONLD = {
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
 };
+const SHORTCUTS = [
+  {
+    href: "/guide#quote-scope-heading",
+    title: "通渠價錢",
+    note: "比較八類工序",
+    icon: ReceiptText,
+  },
+  {
+    href: "/answers#find-answer",
+    title: "按問題搵答案",
+    note: "去水慢、倒灌點算？",
+    icon: ScanSearch,
+  },
+  {
+    href: "/cases",
+    title: "施工紀錄",
+    note: "睇現場處理片段",
+    icon: Clapperboard,
+  },
+  { href: "/areas", title: "服務地區", note: "查詢上門安排", icon: MapPin },
+];
+
 const PROCESS = [
   {
     icon: MessageSquareText,
@@ -82,17 +108,22 @@ export default function Home() {
         <div className="home-hero__stage">
           <div className="container home-hero__grid">
             <div className="home-hero__copy">
+              <p className="home-hero__hours">
+                <CalendarClock aria-hidden="true" />
+                24 小時接受查詢
+              </p>
               <h1 id="home-heading">
                 <span className="home-hero__headline-line">香港通渠，</span>
                 <span className="home-hero__headline-line">先搵通渠熊。</span>
               </h1>
               <p className="home-hero__coverage">住宅 · 食肆 · 物業渠務</p>
-              <p className="home-hero__price">
+              <Link href="/guide#quote-context" className="home-hero__price">
                 <span className="home-hero__price-context">
                   {STARTING_PRICE_LINE.replace(STARTING_PRICE_LABEL, "")}
                 </span>
                 <strong>{STARTING_PRICE_LABEL}</strong>
-              </p>
+                <ArrowRight aria-hidden="true" />
+              </Link>
               <ContactActions
                 location="home_hero"
                 prominent
@@ -104,6 +135,18 @@ export default function Home() {
           <HomeHeroScene />
         </div>
       </section>
+      <nav className="container home-shortcuts" aria-label="通渠服務快速入口">
+        {SHORTCUTS.map(({ href, title, note, icon: Icon }) => (
+          <Link key={href} href={href}>
+            <Icon aria-hidden="true" />
+            <span>
+              <strong>{title}</strong>
+              <small>{note}</small>
+            </span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
       <HomeCompanyIntro />
       <HomeServiceFinder />
       <HomeServiceRows />

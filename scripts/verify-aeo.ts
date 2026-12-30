@@ -45,6 +45,27 @@ async function verifyAeo() {
     assert(!/暫停動效|啟動動效/.test(page.text), "exclude animation controls");
     assert(!page.text.startsWith("首頁"), "exclude breadcrumb navigation");
     const nodes = graphNodes(page.structuredData);
+    const webpage = nodes.find(
+      node =>
+        node["@id"] === page.url + "#webpage" && node["@type"] === "WebPage"
+    );
+    assert(webpage, `Missing canonical page entity for ${page.url}`);
+    for (const node of nodes) {
+      if (node["@type"] === "BreadcrumbList") {
+        assert.equal(node["@id"], page.url + "#breadcrumb");
+        assert.deepEqual(webpage.breadcrumb, { "@id": node["@id"] });
+      }
+      if (node["@type"] === "FAQPage") {
+        assert(node["@id"] && Array.isArray(node.mainEntity));
+        for (const question of node.mainEntity) {
+          assert(
+            question["@id"] && question.url,
+            `Missing question source on ${page.url}`
+          );
+          assert.equal(question.acceptedAnswer.url, question.url);
+        }
+      }
+    }
     for (const node of nodes.filter(node =>
       ["Service", "Article"].includes(String(node["@type"]))
     )) {

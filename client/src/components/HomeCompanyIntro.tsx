@@ -41,7 +41,7 @@ export default function HomeCompanyIntro() {
           <div>
             <h2 id="home-company-heading">邊個位置塞咗？</h2>
             <p className="home-company-intro__lead" id="company-home-services">
-              通渠熊處理住宅、食肆同大廈渠務。先睇邊個去水位受影響。有污水湧出就停用相關設備，唔好再放水測試。
+              通渠熊係香港通渠公司，處理住宅、食肆同大廈渠務。有污水湧出就停用相關設備，唔好再放水測試。
             </p>
             <nav
               aria-label="按淤塞位置查看通渠服務"
@@ -86,7 +86,7 @@ export default function HomeCompanyIntro() {
             <h3>揀通渠公司，上門前點樣格價？</h3>
             <p>
               {STARTING_PRICE_LINE}
-              。例如鋅盤塞，先問報價包拆洗隔氣，定連入牆支喉都包，再核對試水同總額。
+              。格價時請兩間公司按同一段喉報價。例如鋅盤塞，先問拆洗隔氣同通入牆支喉分別幾錢，再比較包埋復位同試水嘅總額。
             </p>
             <Link href="/blog/choosing-professional-drain-company">
               點比較兩間公司嘅報價同施工紀錄

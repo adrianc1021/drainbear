@@ -15,6 +15,7 @@ const FAQ_ITEMS = [
       "講低地區、邊度塞、幾時開始，同埋其他去水位有冇受影響。例如：「你好，觀塘住宅，廚房鋅盤去水慢咗三日，地渠正常。上門檢查幾錢？報價包唔包拆洗隔氣、重新接駁同試水？」如有倒灌，先停用受影響嘅設備，傳已有相片或短片，唔好再放水拍片。",
   },
   {
+    scopeLink: true,
     question: "睇通渠公司推介時，應該比較甚麼？",
     answer:
       "先用同一個堵塞位置比較報價，問清上門檢查、拆裝同完工試水有冇包。例如鋅盤去水慢，可以問報價只包清理隔氣，定連牆內支渠都包。睇相似案例時，留意有冇交代處理位置同試水結果。如果經平台或朋友介紹，預約前問清楚邊間公司實際上門、由邊個收款同開收據，以及完工後有問題要搵邊個。",
@@ -100,6 +101,13 @@ export default function DrainHomeFaq() {
                   <ChevronDown aria-hidden="true" />
                 </summary>
                 <p>{item.answer}</p>
+                {"scopeLink" in item ? (
+                  <nav className="home-faq-links" aria-label="按工序格價">
+                    <Link href="/guide#quote-scope-heading">
+                      按八類通渠服務核對報價
+                    </Link>
+                  </nav>
+                ) : null}
                 {item === FAQ_ITEMS[5] ? (
                   <nav className="home-faq-links" aria-label="高壓通渠報價">
                     <a href="/services/high-pressure-jetting#service-answer-4">

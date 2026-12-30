@@ -78,6 +78,48 @@
   font-size: 1rem;
   text-decoration: underline;
 }
+.home-shortcuts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: white;
+  border-bottom: 1px solid var(--home-line);
+  box-shadow: 0 14px 32px #09294c0b;
+  border-radius: 0 0 14px 14px;
+  padding-block: 1.25rem;
+}
+.home-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.2vw, 1rem);
+  padding: .5rem clamp(.5rem, 1.2vw, 1rem);
+  border-inline-start: 1px solid #dce8f2;
+  line-height: 1.5;
+}
+.home-shortcuts a:first-child { border: 0; }
+.home-shortcuts strong { font-size: 1.15rem; }
+.home-shortcuts small { display: block; margin-top: .25rem; color: var(--home-copy); font-size: .9rem; }
+.home-shortcuts svg { flex: none; color: var(--home-blue); width: 28px; height: 28px; stroke-width: 1.7; }
+.home-shortcuts svg:last-child { margin-inline-start: auto; width: 19px; }
+.home-shortcuts a:is(:hover, :focus-visible, :active) { color: var(--home-blue); background: #edf7ff; }
+@media (max-width: 1040px) {
+  .home-shortcuts svg:last-child { display: none; }
+  .home-shortcuts small { font-size: .8rem; }
+}
+@media (max-width: 767px) {
+  .home-page .home-shortcuts {
+    padding: .4rem .75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-radius: 0;
+  }
+  .home-shortcuts a { min-height: 58px; gap: .5rem; padding: .75rem .5rem; }
+  .home-shortcuts a:nth-child(odd) { border-inline-start: 0; }
+  .home-shortcuts a:nth-child(n+3) { border-top: 1px solid var(--brand-line); }
+  .home-shortcuts small { display: none; }
+  .home-shortcuts strong { font-size: 1rem; }
+  .home-shortcuts svg { width: 21px; height: 21px; }
+}
 .home-page .home-hero {
   position: relative;
   isolation: isolate;
@@ -130,7 +172,23 @@
     filter: blur(0);
   }
 }
+.home-hero__hours {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #9df4d3;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-bottom: .8rem;
+}
+.home-hero__hours svg { width: 20px; height: 20px; }
+.home-hero__price svg { width: 20px; height: 20px; }
+.home-hero__price:hover strong { text-decoration: underline; }
 .home-hero__price {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .35rem;
   font-size: clamp(1.15rem, 2vw, 1.5rem);
   font-weight: 800;
   margin-block: 0.8rem;
@@ -944,7 +1002,7 @@
   }
   .home-hero__grid {
     min-height: 0;
-    padding-block: 100px 0;
+    padding-block: 88px 0;
     align-items: start;
   }
   .home-hero__copy {
@@ -963,9 +1021,9 @@
   .home-hero__price {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.25rem 0.5rem;
-    margin-block: 0.85rem 0;
+    margin-block: 0.5rem 0;
     line-height: 1.4;
   }
   .home-hero__price-context {

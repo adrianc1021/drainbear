@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { Search, X } from "lucide-react";
+import { matchesQuestion } from "@/lib/answerSearch";
+import { quoteScopeLink } from "@/lib/quotationGuide";
 import SectionIllustration from "@/components/SectionIllustration";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactActions from "@/components/ContactActions";
@@ -16,6 +20,7 @@ import NotFound from "./NotFound";
 import { Link, useParams } from "wouter";
 
 export default function DrainAnswers() {
+  const [query, setQuery] = useState("");
   const { slug } = useParams<{ slug?: string }>();
   const answer = slug ? getDrainAnswer(slug) : undefined;
   if (slug && !answer) return <NotFound />;
@@ -26,12 +31,19 @@ export default function DrainAnswers() {
   const title = answer?.question ?? "通渠問題解答";
   const description = answer
     ? answer.answer
-    : "坐廁、鋅盤、浴室、倒灌、隔油池、高壓洗渠、CCTV 照渠及主渠沙井，按你遇到的問題找答案。通渠熊全線通渠服務 HK$300 起，立即傳相查詢。";
+    : "按去水位置或症狀搜尋，先了解幾時要停水、可以觀察咩，再決定搵師傅定通知管理處。";
   const crumbs = [
     { name: "首頁", path: "/" },
     { name: "通渠問題解答", path: "/answers" },
     ...(answer ? [{ name: title, path }] : []),
   ];
+  const matches =
+    !answer && query.trim()
+      ? DRAIN_ANSWERS.filter(item => matchesQuestion(item, query))
+      : DRAIN_ANSWERS;
+  const groups = SERVICE_DIRECTORY.filter(item =>
+    matches.some(match => match.serviceSlug === item.slug)
+  );
   const related = answer
     ? DRAIN_ANSWERS.filter(
         item =>
@@ -98,14 +110,15 @@ export default function DrainAnswers() {
         <section className="container answer-library__hero">
           <h1>{title}</h1>
           {answer ? (
-            <p className="answer-library__byline">
-              通渠熊 · 更新：{ANSWERS_UPDATED_AT.slice(0, 4)}年{ANSWERS_UPDATED_AT.slice(5, 7)}月{ANSWERS_UPDATED_AT.slice(8, 10)}日
-            </p>
+            <section id="direct-answer" aria-label="直接解答">
+              <p>{answer.answer}</p>
+            </section>
           ) : (
             <p>{description}</p>
           )}
           <p className="service-starting-price">{STARTING_PRICE_LINE}</p>
           <ContactActions
+            compactOnMobile
             location={answer ? "answer_hero" : "answer_directory_hero"}
             topic={answer?.slug}
             message={
@@ -119,20 +132,19 @@ export default function DrainAnswers() {
       {answer ? (
         <>
           <article className="container answer-library__article">
-            <section id="direct-answer" aria-labelledby="direct-answer-heading">
-              <h2 id="direct-answer-heading">直接解答</h2>
-              <SectionIllustration scene="services" />
-              <p>{answer.answer}</p>
-            </section>
+            <p className="answer-library__byline">
+              通渠熊 · 內容更新{" "}
+              <time dateTime={ANSWERS_UPDATED_AT}>{ANSWERS_UPDATED_AT}</time>
+            </p>
             <section aria-labelledby="observation-heading">
               <h2 id="observation-heading">現場觀察重點</h2>
-              <SectionIllustration scene="observe" />
               <p>{answer.observation}</p>
+              <SectionIllustration scene="observe" />
             </section>
             <section aria-labelledby="next-step-heading">
               <h2 id="next-step-heading">下一步點做？</h2>
-              <SectionIllustration scene="handoff" />
               <p>{answer.nextStep}</p>
+              <SectionIllustration scene="handoff" />
             </section>
             <nav className="answer-library__service" aria-label="相關通渠服務">
               <h2>搵通渠熊處理</h2>
@@ -141,7 +153,9 @@ export default function DrainAnswers() {
                 了解{service?.name}
               </Link>
               <Link href="/">通渠熊香港通渠服務 · HK$300 起</Link>
-              <Link href="/guide">立即準備傳相報價</Link>
+              <Link href={quoteScopeLink(answer.serviceSlug)}>
+                核對{service?.shortName}報價項目
+              </Link>
             </nav>
           </article>
           <section
@@ -162,18 +176,50 @@ export default function DrainAnswers() {
           </section>
         </>
       ) : (
-        <div className="container answer-library__directory">
-          <nav
-            aria-label="按通渠問題分類"
-            className="answer-library__categories"
-          >
-            {SERVICE_DIRECTORY.map(item => (
-              <a key={item.slug} href={`#${item.slug}`}>
-                {item.shortName}
-              </a>
-            ))}
-          </nav>
-          {SERVICE_DIRECTORY.map(item => (
+        <div className="container answer-library__directory" id="find-answer">
+          <div className="answer-search" role="search" data-aeo-exclude="">
+            <label htmlFor="question-search">想搵咩問題？</label>
+            <div>
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                id="question-search"
+                placeholder="例如：坐廁、鋅盤倒灌、照渠"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="清除搜尋"
+                  onClick={() => {
+                    setQuery("");
+                    document.getElementById("question-search")?.focus();
+                  }}
+                >
+                  <X aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <p role="status">
+              {matches.length
+                ? `共 ${matches.length} 條問題`
+                : "搵唔到相關問題，試下輸入「地渠」或者「去水慢」。"}
+            </p>
+          </div>
+          {groups.length > 0 && (
+            <nav
+              aria-label="按通渠問題分類"
+              className="answer-library__categories"
+            >
+              {groups.map(item => (
+                <a key={item.slug} href={`#${item.slug}`}>
+                  {item.shortName}
+                </a>
+              ))}
+            </nav>
+          )}
+          {groups.map(item => (
             <section
               id={item.slug}
               key={item.slug}
@@ -181,15 +227,15 @@ export default function DrainAnswers() {
             >
               <h2 id={`answer-category-${item.slug}`}>{item.name}</h2>
               <ul>
-                {DRAIN_ANSWERS.filter(
-                  answer => answer.serviceSlug === item.slug
-                ).map(answer => (
-                  <li key={answer.slug}>
-                    <Link href={`/answers/${answer.slug}`}>
-                      {answer.question}
-                    </Link>
-                  </li>
-                ))}
+                {matches
+                  .filter(answer => answer.serviceSlug === item.slug)
+                  .map(answer => (
+                    <li key={answer.slug}>
+                      <Link href={`/answers/${answer.slug}`}>
+                        {answer.question}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
               <Link
                 className="answer-library__service-link"

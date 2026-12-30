@@ -435,13 +435,11 @@ export const DISTRICT_SEARCH_CONTENT = {
   },
   "causeway-bay": {
     inquiryMessage:
-      "您好，我想查詢銅鑼灣／大坑通渠。街道或大廈：＿＿；住宅／食肆：＿＿；積水或倒灌位置：＿＿；其他去水位情況：＿＿；可進場時段：＿＿。我會提供現有相片，請確認處理範圍、報價及上門安排。",
-    pageHeading: "銅鑼灣及大坑通渠服務",
-    metaTitle: "銅鑼灣及大坑通渠｜住宅淤塞、食肆排水・先報價｜通渠熊",
-    leadDescription:
-      "銅鑼灣、大坑及天后通渠 HK$300 起，處理住宅坐廁、鋅盤及浴室淤塞、食肆排水問題。先確認工序與收費；24 小時接受查詢，上門及食肆施工時段另行確認。",
-    metaDescription:
-      "銅鑼灣、大坑及天后通渠 HK$300 起，處理住宅坐廁、鋅盤及浴室淤塞、食肆排水問題。先確認工序與收費；24 小時接受查詢，上門及食肆施工時段另行確認。",
+      "您好，我想查詢銅鑼灣／大坑／天后通渠。街道或大廈：＿＿；住宅／食肆：＿＿；積水或倒灌位置：＿＿；其他去水位情況：＿＿；可進場時段：＿＿。我會提供現有相片，請確認處理範圍、報價及上門安排。",
+    pageHeading: "銅鑼灣、大坑及天后通渠",
+    metaTitle: "銅鑼灣、大坑、天后通渠｜住宅及食肆 HK$300 起｜通渠熊",
+    leadDescription: "天后住宅地渠冒水，先停用受影響設備。銅鑼灣商舖或食肆倒灌，請講明邊幾個去水位同時出事，同埋幾時可以停水。",
+    metaDescription: "銅鑼灣、大坑及天后通渠 HK$300 起。住宅坐廁塞、食肆隔油池清完仍倒灌，先分辨受影響喉段，確認收費同施工時段後先動工。",
     articleTitle: "大坑住宅與銅鑼灣食肆，按排水問題安排通渠",
     intro: [
       "大坑、天后住宅坐廁塞、鋅盤去水慢或浴室積水，可向通渠熊查詢檢查及疏通；銅鑼灣商場、街舖及樓上食肆，則需同時了解隔油設施、下游排水及可停用設備。先確認處理範圍與總收費，再開始施工。",
@@ -522,7 +520,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       },
       {
         q: "天后食肆隔油池剛清理，為何仍然倒灌？",
-        a: "可能尚有出水口或下游管段需要檢查，也可能涉及其他排水位置。清理紀錄與當時設備反應可作線索，不能只憑油池已清理排除其他範圍。",
+        a: "隔油池清咗，出口或下游喉管仍可能積油。先停用接駁到同一段渠嘅鋅盤同洗碗機，隔開受污染區域。如果隔籬舖都冒水，請管理處一齊查共用喉管。報修時提供上次清理單據同倒灌時間。",
       },
       {
         q: "大坑通渠幾多錢？起步價是否等於最終收費？",
@@ -540,6 +538,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       "bathroom-drain-unblocking",
     ],
     relatedReading: [
+      { href: "/guide#scope-grease-trap-cleaning", label: "核對隔油池清理同下游疏通費用" },
       {
         href: "/cases",
         label: "查看施工方法與完成結果（案例地點以個別紀錄為準）",
@@ -557,11 +556,9 @@ export const DISTRICT_SEARCH_CONTENT = {
   "north-point": {
     inquiryMessage:
       "您好，我想查詢北角／炮台山通渠。街道或大廈：＿＿；坐廁／洗手盆／其他位置：＿＿；水位及去水情況：＿＿；其他位置是否同時冒水：＿＿；曾使用的通渠劑（如有）：＿＿。我會傳現有相片，請確認方法、報價及上門安排。",
-    metaTitle: "北角通渠｜坐廁、鋅盤及浴室淤塞・先報價後動工｜通渠熊",
-    leadDescription:
-      "北角、炮台山坐廁塞、鋅盤及浴室去水慢，可向通渠熊查詢。通渠 HK$300 起，現場確認工序及總收費後才動工；24 小時接受查詢，上門時間另行確認。",
-    metaDescription:
-      "北角、炮台山坐廁塞、鋅盤及浴室去水慢，可向通渠熊查詢。通渠 HK$300 起，現場確認工序及總收費後才動工；24 小時接受查詢，上門時間另行確認。",
+    metaTitle: "北角通渠 HK$300 起｜炮台山鋅盤、坐廁及浴室疏通｜通渠熊",
+    leadDescription: "北角、炮台山住宅通渠 HK$300 起。查詢時講明係單一個盆去水慢，定係地渠都冒水，方便師傅判斷要檢查邊段喉。",
+    metaDescription: "北角、炮台山通渠，坐廁水位高先停沖。鋅盤或洗手盆塞，可傳櫃底接駁相片問價。上門確認拆裝、疏通同試水總額後先動工。",
     articleTitle: "北角通渠：處理範圍、報價與上門安排",
     intro: [
       "通渠熊為北角及炮台山住宅處理坐廁淤塞、鋅盤及洗手盆去水慢、浴室積水。先了解受影響位置及可用施工入口，現場確認方法與總收費，雙方同意後才動工，完成後按工作範圍試水。",
@@ -646,7 +643,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       },
       {
         q: "北角洗手盆塞，可以先傳相格價嗎？",
-        a: "可以。傳盆口、櫃底接駁相片及所在地點，說明慢退水、完全塞或漏水。通渠熊 HK$300 起，先了解入口及工序；最終收費按現場情況確認。",
+        a: "可以。影低盆口積水、櫃底隔氣同入牆喉接駁位，講明開水嗰陣地台有冇一齊冒水。通渠熊 HK$300 起，請師傅分開講清拆洗隔氣同疏通支喉嘅費用，現場確認總額先動工。",
       },
       {
         q: "北角通渠 HK$300 起，是否已包括拆裝及高壓洗渠？",
@@ -664,6 +661,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       "main-drain-manhole",
     ],
     relatedReading: [
+      { href: "/guide#scope-bathroom-drain-unblocking", label: "洗手盆同地台積水，報價點計？" },
       {
         href: "/cases",
         label: "查看實際施工方法與試水紀錄（各案例地點以紀錄為準）",
@@ -1001,11 +999,9 @@ export const DISTRICT_SEARCH_CONTENT = {
     ],
   },
   "tseung-kwan-o": {
-    metaTitle: "將軍澳通渠｜屋苑去水、裝修接駁與商場食肆｜通渠熊",
-    leadDescription:
-      "將軍澳、坑口、寶琳及日出康城通渠 HK$300 起。洗手盆、浴室或坐廁淤塞，傳現場相片與屋苑資料，確認報價、門禁及上門時段。",
-    metaDescription:
-      "將軍澳、坑口、寶琳及日出康城通渠 HK$300 起。洗手盆、浴室或坐廁淤塞，傳現場相片與屋苑資料，確認報價、門禁及上門時段。",
+    metaTitle: "將軍澳、坑口通渠｜屋苑浴室積水、裝修後去水慢｜通渠熊",
+    leadDescription: "將軍澳、坑口、寶琳及日出康城通渠 HK$300 起。裝修後首次用水就積水，查詢時請講低改過邊個去水位。",
+    metaDescription: "將軍澳屋苑通渠 HK$300 起。坑口浴室積水、寶琳鋅盤塞或日出康城新裝修後去水慢，可傳相查詢，預先確認入閘安排及拆裝收費。",
     articleTitle: "將軍澳屋苑通渠，先對照交樓與使用後的變化",
     intro: [
       "日出康城、將軍澳市中心、坑口及寶琳住宅，都可以由「何時開始出問題」整理查詢資料。交樓試水正常、入住後才變慢，與裝修後首次使用已積水，是兩種不同線索。",
@@ -1082,7 +1078,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       },
       {
         q: "坑口浴室清走頭髮後仍積水，應再拆地台嗎？",
-        a: "不要自行拆固定地台或防水層。先提供全景、其他去水位反應及已做過的清理，師傅再評估支渠和可用入口。",
+        a: "唔好自行拆地台或防水層。先講低係企缸積水，定係洗手盆排水時地渠都冒水。如果裝修後第一次用水就出現問題，保留改喉前後相片，方便師傅由現有入口檢查接駁同支喉。",
       },
       {
         q: "寶琳商場餐廳與住宅通渠，安排有何不同？",
@@ -1100,6 +1096,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       "cctv-drain-inspection",
     ],
     relatedReading: [
+      { href: "/guide#scope-bathroom-drain-unblocking", label: "浴室兩個去水位一齊塞點報價？" },
       {
         href: "/blog/washing-machine-drain-backflow-causes-fixes",
         label: "洗衣機與地台倒灌的關係",
@@ -1114,11 +1111,9 @@ export const DISTRICT_SEARCH_CONTENT = {
     pageHeading: "中環、上環及西半山通渠服務",
     inquiryMessage:
       "您好，我想查詢中環／上環／西半山通渠。街道或大廈：＿＿；住宅／商戶／商廈：＿＿；受影響設備：＿＿；其他樓層或去水位情況：＿＿；可進場及停用設備時段：＿＿。我會提供相片，請確認處理範圍、總收費及上門時間。",
-    metaTitle: "中環、上環通渠｜住宅及商廈淤塞・先報價後動工｜通渠熊",
-    leadDescription:
-      "中環、上環、西營盤及西半山通渠 HK$300 起。處理住宅坐廁、鋅盤及浴室淤塞、商廈排水與共用渠問題；現場確認工序及總收費後動工，24 小時接受查詢。",
-    metaDescription:
-      "中環、上環、西營盤及西半山通渠 HK$300 起。處理住宅坐廁、鋅盤及浴室淤塞、商廈排水與共用渠問題；現場確認工序及總收費後動工，24 小時接受查詢。",
+    metaTitle: "中環、上環通渠 HK$300 起｜住宅塞渠、商廈倒灌｜通渠熊",
+    leadDescription: "上環舊樓反覆塞渠，先查清上次通到邊段。中環商廈幾層同時倒灌，請先通知管理處，確認共用渠口位置同入場安排。",
+    metaDescription: "中環、上環、西營盤及西半山通渠 HK$300 起。住宅反覆塞渠先查支喉，商廈多層倒灌要協調公用入口。確認檢查、疏通同搬運費用後先動工。",
     articleTitle: "中環與上環通渠：住宅、商廈及共用渠處理",
     intro: [
       "通渠熊承接中環、上環、西營盤及西半山住宅與商廈的通渠查詢，包括坐廁塞、鋅盤及浴室去水慢、多處倒灌和共用管段淤塞。先了解受影響位置與入口，按現場情況選擇疏通或檢查方法，確認工序及總收費後才動工。",
@@ -1204,7 +1199,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       },
       {
         q: "上環舊樓反覆塞渠，是否應直接換喉？",
-        a: "先檢查原因及實際管段。樓齡不是換喉的充分依據；需要時可評估影像或其他檢查，再確認處理範圍。",
+        a: "未必需要換喉。先對照上次單據，睇清楚當時只拆洗隔氣，定係已經疏通入牆支喉。如果同一段喉短期內再塞，可問師傅能否由現有入口照渠，睇到破損或接駁問題先評估維修範圍。",
       },
       {
         q: "半山住宅能停車但渠位在另一層，要預先說明嗎？",
@@ -1228,6 +1223,7 @@ export const DISTRICT_SEARCH_CONTENT = {
       "sewage-backflow",
     ],
     relatedReading: [
+      { href: "/guide#scope-cctv-drain-inspection", label: "照渠前先確認影像同報告收費" },
       { href: "/cases", label: "查看實際施工紀錄（工程地點以個別紀錄為準）" },
       { href: "/service-process", label: "了解上門、報價與完工試水流程" },
       {
@@ -1908,9 +1904,9 @@ export function districtContentDate(slug: string) {
   if (slug === "yuen-long") return "2026-12-28";
   if (["sha-tin", "southern", "tai-po"].includes(slug)) return "2026-12-29";
   if (slug === "tsuen-wan") return "2026-12-11";
-  if (["north-point", "causeway-bay", "central-western"].includes(slug))
-    return "2026-11-03";
-  if (["tuen-mun", "kwun-tong", "causeway-bay", "north-point"].includes(slug))
+  if (["north-point", "causeway-bay", "central-western", "tseung-kwan-o"].includes(slug))
+    return "2026-12-30";
+  if (["tuen-mun", "kwun-tong"].includes(slug))
     return "2026-10-27";
   return [
     "kwun-tong",
