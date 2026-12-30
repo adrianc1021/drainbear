@@ -47,7 +47,7 @@ import {
   ANSWER_ROUTES,
 } from "../shared/publicRoutes";
 import { RECORDED_VIDEO_CASES } from "../shared/recordedVideoCases";
-import { ANSWERS_PUBLISHED_AT, ANSWERS_UPDATED_AT } from "../shared/drainAnswers";
+import { ANSWERS_UPDATED_AT } from "../shared/drainAnswers";
 import { writeVideoSitemap } from "./video-artifacts";
 import { enableCmsRelay, isLocalOrigin } from "./browser-cms-relay";
 import { assessPrerenderSnapshot } from "./prerender-readiness";
@@ -379,8 +379,8 @@ function getSitemapEntries(
   blogEntries: PublishedBlogEntry[],
   caseEntries: PublishedCaseEntry[]
 ): SitemapEntry[] {
-  // All eight service pages now include direct links to their own FAQ answers.
-  const serviceAnswersUpdated = "2026-12-29";
+  // The service pages now link directly to the matching quotation checklist.
+  const serviceAnswersUpdated = "2026-12-30";
   const entries: SitemapEntry[] = [
     ...RESOURCE_ROUTES.map(route => ({
       route,
@@ -396,7 +396,7 @@ function getSitemapEntries(
     })),
     {
       route: "/",
-      lastmod: "2026-12-29",
+      lastmod: "2026-12-30",
       changefreq: "weekly",
       priority: "1.0",
     },
@@ -433,7 +433,7 @@ function getSitemapEntries(
     { route: "/faq", changefreq: "monthly", priority: "0.7" },
     ...ANSWER_ROUTES.map(route => ({
       route,
-      lastmod: route === "/answers" ? ANSWERS_PUBLISHED_AT : ANSWERS_UPDATED_AT,
+      lastmod: route === "/answers" ? "2026-12-30" : ANSWERS_UPDATED_AT,
       changefreq: "monthly" as const,
       priority: route === "/answers" ? "0.7" : "0.6",
     })),

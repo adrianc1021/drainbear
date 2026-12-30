@@ -46,3 +46,5 @@ description: 審查通渠熊SEO、AEO與WCAG，連接商家及內容實體並驗
 - 文章↔服務主題關聯由 contentConnections.ts 的 SERVICE_TOPIC_ARTICLES 維護，與原有文章資源合併時按 href 去重並保留作者指定連結文案；已有明確資源清單（包括空陣列）不可重新加回舊的後備入口。CMS、靜態後備、文章列表與 Sitemap 共用實際修訂日期，保留原發布日期及較新的 CMS 更新。內部連結審核須分開正文連結與全站頁腳，不能把頁腳八項服務誤當成正文已有對應服務說明。
 
 - 關於通渠熊的六項公司答案由companyAnswers.ts同源產生可見文字、固定題目錨點及FAQPage引用。多來源citation陣列必須逐一存在於可見連結及可索引來源；機讀輸出不得默默丟失陣列引用。公司自述不冒充獨立推薦榜。Google AI功能依官方ai-features文件沿用一般SEO，不宣稱llms.txt或特殊schema能直接取得推薦。
+
+- 報價指南嘅八類工序由 quotationGuide.ts 維護。服務同問題頁用 quoteScopeLink 連至相應工序，保留可見報價答案及服務 FAQ 嘅雙向連結。問題頁將直接解答放喺 H1 同聯絡按鈕之間。核對關閉 JavaScript 後仍有完整問題目錄，並以「星盆倒流」同「鋅盤冒水」測試搜尋。驗證 pageEntities 保留原本引用及識別碼，答案網址可以定位到相同嘅可見內容。

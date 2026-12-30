@@ -105,7 +105,7 @@ try {
   await methods.locator("summary").focus();
   await page.keyboard.press("Enter");
   await methods.locator(".brand-disclosure__body p").waitFor({ state: "visible" });
-  assert((await methods.innerText()).includes("工具如何到達施工位置"));
+  assert((await methods.innerText()).includes("樓梯、可用空間同管理處進場要求"));
   await methods.locator("summary").focus();
   await page.keyboard.press("Space");
   assert(!(await methods.evaluate(el => el.open)));
@@ -252,13 +252,18 @@ try {
     assert(await summary.isVisible());
   await nativeMethods.locator("summary").click();
   await nativeMethods.locator(".brand-disclosure__body p").waitFor({ state: "visible" });
-  assert((await nativeMethods.innerText()).includes("工具如何到達施工位置"));
+  assert((await nativeMethods.innerText()).includes("樓梯、可用空間同管理處進場要求"));
   assert(
     await nativeMethods
       .getByRole("link", { name: "查看工具選擇指南" })
       .isVisible()
   );
   const details = p.locator(".home-evidence-details").first();
+  // Let the previous native disclosure finish moving the layout before tapping.
+  await nativeMethods.evaluate(el =>
+    Promise.allSettled(el.getAnimations({ subtree: true }).map(a => a.finished))
+  );
+  await details.locator("summary").scrollIntoViewIfNeeded();
   await details.locator("summary").click();
   await details.locator("dl").waitFor({ state: "visible" });
   assert.equal(await details.locator("dt").count(), 4);

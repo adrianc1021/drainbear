@@ -1,3 +1,4 @@
+import { QUOTATION_SCOPES, quoteScopeLink } from "@/lib/quotationGuide";
 import { SERVICE_COMPANY_GUIDES } from "@/lib/contentConnections";
 import { getServiceIntentFocus } from "@/lib/searchIntentFocus";
 import ServiceDistrictReading from "@/components/ServiceDistrictReading";
@@ -48,6 +49,7 @@ export default function ServiceDetail() {
   if (!service) return <NotFound />;
 
   const guide = SERVICE_PROBLEM_GUIDES[service.slug];
+  const scope = QUOTATION_SCOPES.find(item => item.slug === service.slug);
   const intentFocus = getServiceIntentFocus(service.slug);
   const path = `/services/${service.slug}`;
   const serviceSocialImage = `${SITE_URL}${BRAND_SOCIAL_IMAGE}`;
@@ -125,7 +127,16 @@ export default function ServiceDetail() {
         <EditorialPageHero
           priceLabel={STARTING_PRICE_LINE}
           kicker={service.shortName}
-          title={service.name}
+          title={
+            service.name.includes("／")
+              ? service.name.split("／").map((part, index) => (
+                  <span key={part}>
+                    {part}
+                    {index ? "" : "／"}
+                  </span>
+                ))
+              : service.name
+          }
           description={guide.intro}
           contactLocation="service_detail_hero"
           topic={service.slug}
@@ -189,6 +200,13 @@ export default function ServiceDetail() {
               })}
             </ul>
           </div>
+          {scope && (
+            <Link className="scope-bridge" href={quoteScopeLink(service.slug)}>
+              <span>報價前要問</span>
+              <strong>{scope.title}</strong>
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
           {intentFocus ? (
             <aside
               className="mt-6 rounded-xl border border-navy/10 bg-white p-5 md:p-6"

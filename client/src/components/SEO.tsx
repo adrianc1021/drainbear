@@ -1,3 +1,4 @@
+import { pageEntities } from "@/lib/pageEntities";
 import {
   STARTING_PRICE_LABEL,
   SERVICE_PRICE_SPECIFICATION,
@@ -310,6 +311,8 @@ export default function SEO({
             "/guide",
             "/service-process",
             "/faq",
+            "/answers",
+            "/drain-diagnosis",
             "/cases",
             "/blog",
           ].map(route => ({
@@ -319,31 +322,29 @@ export default function SEO({
       ],
     });
 
+    const entities = pageEntities(canonicalPageUrl, jsonLd);
+    const breadcrumbId = `${canonicalPageUrl}#breadcrumb`;
+    const webPageId = `${canonicalPageUrl}#webpage`;
+    const mainEntities = entities.flatMap(node => {
+      const id = node["@id"];
+      return typeof id === "string" && id !== webPageId ? [{ "@id": id }] : [];
+    });
     setJsonLd("jsonld-webpage", {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "@id": `${pageUrl}#webpage`,
-      url: pageUrl,
+      "@id": webPageId,
+      url: canonicalPageUrl,
       name: title,
       description,
       inLanguage: "zh-Hant-HK",
       isPartOf: { "@id": `${siteUrl}/#website` },
       about: { "@id": `${siteUrl}/#organization` },
-      mainEntity: (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
-        .filter(
-          (node): node is Record<string, unknown> =>
-            typeof node === "object" && node !== null
-        )
-        .filter(
-          node =>
-            typeof node["@id"] === "string" &&
-            node["@id"] !== `${pageUrl}#webpage`
-        )
-        .map(node => ({ "@id": node["@id"] })),
+      ...(breadcrumbs?.length ? { breadcrumb: { "@id": breadcrumbId } } : {}),
+      ...(mainEntities.length ? { mainEntity: mainEntities } : {}),
     });
 
-    if (jsonLd) {
-      setJsonLd("jsonld-page", jsonLd);
+    if (entities.length) {
+      setJsonLd("jsonld-page", Array.isArray(jsonLd) ? entities : entities[0]);
     } else {
       document.getElementById("jsonld-page")?.remove();
     }
@@ -352,6 +353,7 @@ export default function SEO({
       setJsonLd("jsonld-breadcrumb", {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
         itemListElement: breadcrumbs.map((breadcrumb, index) => ({
           "@type": "ListItem",
           position: index + 1,

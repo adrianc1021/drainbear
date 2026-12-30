@@ -410,7 +410,7 @@ export default function BlogPost() {
             返回通渠小知識
           </Link>
 
-          <div className="mt-3 inline-flex items-center rounded-full bg-white/12 px-3.5 py-1 text-xs font-bold text-wagreen">
+          <div className="article-category">
             {post.category}
           </div>
 
@@ -425,7 +425,7 @@ export default function BlogPost() {
             </div>
           )}
           <ContactActions
-            compactOnMobile={post.slug === BASIN_SLUG}
+            compactOnMobile
             whatsappFirst={post.slug === BASIN_SLUG}
             location="blog_post_hero"
             message={post.whatsappMessage}

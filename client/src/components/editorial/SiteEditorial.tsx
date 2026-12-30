@@ -38,6 +38,7 @@ export function EditorialPageHero({
             <p className="service-starting-price">{priceLabel}</p>
           ) : null}
           <ContactActions
+            compactOnMobile
             location={contactLocation}
             message={message}
             topic={topic}
