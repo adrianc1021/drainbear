@@ -60,7 +60,7 @@ describe("published editorial revision", () => {
     expect(list[0].sections).toEqual(direct.sections);
     expect(direct.sections).toEqual(fallback.sections);
     expect(direct.date).toBe(original.publishedAt);
-    expect(direct.updatedAt).toBe("2026-11-25");
+    expect(direct.updatedAt).toBe("2027-01-01");
     expect(direct.sections).toContainEqual(
       expect.objectContaining({
         link: expect.objectContaining({ href: "/services/high-pressure-jetting" }),
@@ -70,7 +70,15 @@ describe("published editorial revision", () => {
     expect(direct.seo?.metaTitle).not.toBe(original.seo.metaTitle);
     expect(JSON.stringify(direct)).not.toContain("數百元起");
     expect(direct.reviewerName).toBe("");
-    expect(direct.faqs).toHaveLength(3);
+    expect(direct.faqs).toHaveLength(4);
+    expect(direct.faqs?.[3].answer).toContain("疏通費減去已付嘅檢查費");
+    expect(direct.faqs?.[3].answer).toContain("檢查費另計");
+    expect(direct.faqs).toEqual(fallback.faqs);
+    expect(direct.sections).toContainEqual(
+      expect.objectContaining({
+        link: expect.objectContaining({ href: "/guide#quote-inclusions" }),
+      })
+    );
     expect(direct.resourceLinks?.some(link => link.href === "/guide")).toBe(
       true
     );

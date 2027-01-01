@@ -227,10 +227,12 @@ try {
       }
       if (path === "/blog/hong-kong-drain-cleaning-price-guide") {
         assert(!/數百元|一千多元|不成功不收費|超低起步價/.test(state.text));
-        assert.equal(state.article.dateModified, "2026-11-25");
+        assert.equal(state.article.dateModified, "2027-01-01");
         assert.equal(state.title.split("通渠熊").length - 1, 1);
         assert(!state.article.reviewedBy);
-        assert.equal(state.faq.mainEntity.length, 3);
+        assert.equal(state.faq.mainEntity.length, 4);
+        assert(state.links.includes("/guide#quote-inclusions"));
+        assert(state.links.includes("/guide#quote-scope-heading"));
         assert(
           await page.locator('.article-resources a[href="/guide"]').count()
         );
@@ -244,7 +246,7 @@ try {
         );
       }
       if (path === "/guide") {
-        assert(state.title.includes("資料清單"));
+        assert(state.title.includes("通渠價錢"));
         assert(
           await page
             .locator('a[href="/blog/hong-kong-drain-cleaning-price-guide"]')
