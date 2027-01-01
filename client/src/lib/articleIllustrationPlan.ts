@@ -129,7 +129,7 @@ export const ARTICLE_ILLUSTRATIONS: Record<string, Placement[]> = {
   ],
   "hong-kong-drain-cleaning-price-guide": [
     { afterHeading: "哪些現場資料會影響報價？", image: "quote" },
-    { afterHeading: "用機器，是否一定比其他方法合適？", image: "services" },
+    { afterHeading: "高壓洗渠報價要對清楚邊段喉？", image: "services" },
   ],
   "prevent-kitchen-sink-clog": [
     { afterHeading: "習慣一：洗碗前抹走煮食油", image: "sink" },
