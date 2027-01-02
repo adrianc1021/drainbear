@@ -223,6 +223,10 @@ const LOCALITIES = REGIONS.flatMap(region => {
   }
   return places;
 });
+// A neighbourhood guide supplements the existing location-specific enquiry.
+const LOCALITY_GUIDES: Partial<Record<string, string>> = {
+  九龍灣: "/areas/kwun-tong#district-article-title",
+};
 const RESULT_BATCH = 12;
 const normalizeSearch = (value: string) =>
   value.replace(/\s+/g, "").toLocaleLowerCase();
@@ -243,7 +247,7 @@ export default function Areas() {
   const searchRef = useRef<HTMLInputElement>(null);
   const hasQuery = query.trim().length > 0;
   const results = useMemo(() => {
-    const value = normalizeSearch(query);
+    const value = normalizeSearch(query).replace(/^(.+)通渠$/, "$1");
     return LOCALITIES.filter(item => {
       const district = DISTRICTS.find(
         d => d.slug === DISTRICT_SLUGS[item.name]
@@ -297,18 +301,23 @@ export default function Areas() {
       <span className="sr-only">（WhatsApp 查詢，另開視窗）</span>
     </a>
   );
-  const localityLink = (name: string) =>
-    DISTRICT_SLUGS[name] ? (
-      <Link
-        className="area-locality-link"
-        href={`/areas/${DISTRICT_SLUGS[name]}`}
-      >
-        <span>{name}通渠</span>
+  const localityLink = (name: string) => {
+    const slug = DISTRICT_SLUGS[name];
+    const guide = LOCALITY_GUIDES[name];
+    if (!slug && !guide) return inquiryLink(name, "area_locality");
+    const link = (
+      <Link className="area-locality-link" href={guide ?? `/areas/${slug}`}>
+        <span>{name}通渠{guide && "指引"}</span>
         <ArrowRight aria-hidden="true" />
       </Link>
-    ) : (
-      inquiryLink(name, "area_locality")
     );
+    return guide ? (
+      <div className="flex flex-wrap gap-2">
+        {link}
+        {inquiryLink(name, "area_locality")}
+      </div>
+    ) : link;
+  };
 
   return (
     <div className="areas-page">

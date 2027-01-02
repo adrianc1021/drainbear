@@ -150,6 +150,22 @@ try {
         await answer.waitFor({ state: "visible", timeout: 5000 });
       }
     }
+    if (path === "/areas") {
+      const results = page.locator("#area-search-results");
+      const guide = results.locator('a[href="/areas/kwun-tong#district-article-title"]');
+      for (const query of ["九龍灣", "九龍灣 通渠"]) {
+        await page.locator("#area-search").fill(query);
+        await guide.waitFor({ state: "visible" });
+        const contact = results.locator('a[href^="https://wa.me/"]');
+        const href = await contact.getAttribute("href");
+        if (!new URL(href).searchParams.get("text")?.includes("九龍灣"))
+          throw new Error("Kowloon Bay enquiry lost the selected location");
+      }
+      await guide.click();
+      await page.waitForURL(BASE_URL + "/areas/kwun-tong#district-article-title");
+      await page.locator("#district-article-title", { hasText: "九龍灣" })
+        .waitFor({ state: "visible" });
+    }
     if (path === "/guide") {
       for (const id of ["quote-inclusions", "quote-extra-work"]) {
         const link = page.locator(`a[href="#${id}"]`);
